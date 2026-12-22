@@ -170,7 +170,7 @@ func skipReason(err error) string {
 // its Prepare. A child that exits non-zero having printed ErrIneligible is a
 // skip; any other non-zero exit is a failure of the run.
 func fork(self, capability, doc string, reps int) ([]bench.Sample, error) {
-	cmd := exec.Command(self, "measure",
+	cmd := exec.Command(self, "measure", // nosemgrep: go.lang.security.audit.dangerous-exec-command.dangerous-exec-command -- re-executes this binary, no shell
 		"-capability", capability, "-doc", doc, "-reps", strconv.Itoa(reps))
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr

@@ -57,7 +57,7 @@ type Oracle struct {
 }
 
 func run(name string, args ...string) (string, error) {
-	out, err := exec.Command(name, args...).Output()
+	out, err := exec.Command(name, args...).Output() // nosemgrep: go.lang.security.audit.dangerous-exec-command.dangerous-exec-command -- manual generator, fixed tool names
 	return string(out), err
 }
 
@@ -65,7 +65,7 @@ func run(name string, args ...string) (string, error) {
 // poppler tool prints -v to STDERR; Output() would return an empty string and
 // the golden would silently record "".
 func version(name string) string {
-	out, _ := exec.Command(name, "-v").CombinedOutput()
+	out, _ := exec.Command(name, "-v").CombinedOutput() // nosemgrep: go.lang.security.audit.dangerous-exec-command.dangerous-exec-command -- manual generator, fixed tool names
 	return strings.TrimSpace(strings.SplitN(string(out), "\n", 2)[0])
 }
 

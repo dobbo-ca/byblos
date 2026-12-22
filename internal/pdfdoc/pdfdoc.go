@@ -994,7 +994,7 @@ func repairTrailer(zstream []byte) ([]byte, bool) {
 	// took TotalAlloc from main's flat 2,052 MiB to 10,550 MiB, growing with the
 	// bomb rather than being capped.
 	sum32 := adler32.New()
-	if _, err := io.Copy(sum32, flate.NewReader(rest)); err != nil {
+	if _, err := io.Copy(sum32, flate.NewReader(rest)); err != nil { // nosemgrep: go.lang.security.decompression_bomb.potential-dos-via-decompression-bomb -- streamed into a hash, nothing is held
 		return nil, false
 	}
 	end := len(zstream) - rest.Len() // first byte past the deflate data
