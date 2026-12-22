@@ -280,7 +280,7 @@ func deterministicBytes(ctx *model.Context) ([]byte, bool) {
 	// /ID: a deterministic fingerprint. Element two is the md5 of everything
 	// emitted so far; element one is the input's own first element when it
 	// carried an /ID (unchanged identity), else the same digest.
-	sum := md5.Sum(buf.Bytes())
+	sum := md5.Sum(buf.Bytes()) // nosemgrep: go.lang.security.audit.crypto.use_of_weak_crypto.use-of-md5 -- PDF /ID fingerprint, not used for security
 	fresh := strings.ToUpper(hex.EncodeToString(sum[:]))
 	el0 := fresh
 	if xt.ID != nil {
