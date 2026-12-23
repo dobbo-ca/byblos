@@ -13,10 +13,10 @@ import (
 
 // Downsample resamples img from srcDPI to dstDPI with a Catmull-Rom kernel
 // (golang.org/x/image/draw), the x/image scaler that agrees with
-// ghostscript's /Bicubic downsampler (design spec byb-b3 section 1, 4).
+// ghostscript's /Bicubic downsampler (byb-b3).
 //
 // srcDPI <= dstDPI, or a ratio that rounds to identical output dimensions, is
-// a no-op: img is returned unchanged, not resampled. Kleio's compression
+// a no-op: img is returned unchanged, not resampled. A caller's compression
 // ladder must be able to ask for 300 DPI on a 150 DPI scan and get the scan
 // back, not a failure, and upsampling a scan invents detail byblos will not
 // produce.
@@ -68,7 +68,7 @@ func DownsampleLimits(ctx context.Context, img image.Image, srcDPI, dstDPI float
 // DeviceGray page, draw.NearestNeighbor is PIXEL-IDENTICAL to its output for
 // /Subsample, /Average AND /Bicubic alike: gs subsamples a mono image whatever
 // /MonoImageDownsampleType asks for, because an interpolating filter produces
-// values 1 bpc cannot store. Kleio's ladder pins /Subsample (compress.go) and
+// values 1 bpc cannot store. A ladder that pins /Subsample
 // gets what it asked for.
 //
 // Callers already hold the declaration, by either route into this library.

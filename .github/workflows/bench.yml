@@ -5,8 +5,6 @@
 # secrets against the BASE repository, which is the precise hole the gates
 # below exist to close. Do not "fix" a missing-secret problem by switching to
 # it.
-#
-# Design spec docs/superpowers/specs/2026-08-11-bench-map-design.md section 7.
 name: bench
 
 on:
@@ -30,9 +28,9 @@ jobs:
     #  3. the actor is on the allowlist.
     #
     # BENCH_ACTORS is a repository variable holding a JSON array, so the
-    # allowlist can change without editing this file. It is set to:
+    # allowlist can change without editing this file. Its shape is:
     #
-    #     ["cdobbyn","dobbobot-public[bot]"]
+    #     ["<maintainer-login>","<app>[bot]"]
     #
     # The second entry is the routine's identity. When the App applies the
     # label, github.actor on that event is the App's bot login and NOT the
@@ -41,12 +39,12 @@ jobs:
     # reports nothing at all. Verified against the API: that login exists and
     # is of type Bot.
     #
-    # The fallback here is the maintainer alone, which fails closed: an unset
+    # The fallback here is an empty list, which fails closed: an unset
     # or emptied variable narrows who can run this, it does not widen it.
     if: >-
       github.event.label.name == 'bench'
       && github.event.pull_request.head.repo.full_name == github.repository
-      && contains(fromJSON(vars.BENCH_ACTORS || '["cdobbyn"]'), github.actor)
+      && contains(fromJSON(vars.BENCH_ACTORS || '[]'), github.actor)
 
     # ARM, because the committed baseline is measured on linux/arm64 and the
     # fingerprint check below compares the platform. An amd64 runner reports
@@ -143,7 +141,7 @@ jobs:
             exit 1
           fi
 
-      # Section 5.3: the stored numbers are only usable when what they depend on
+      # The stored numbers are only usable when what they depend on
       # is unchanged. Commit is deliberately NOT compared -- head differs from
       # the baseline commit by definition -- and Runner is recorded for the
       # reader rather than checked, because no absolute duration is stored.
@@ -241,7 +239,7 @@ jobs:
 
       # Measure the base for the touched capabilities on the same runner as
       # head. This makes latency scoreable: the baseline cannot carry absolute
-      # durations (design spec 5.3), but a fresh base run measured here can be
+      # durations, but a fresh base run measured here can be
       # compared to head on the same machine. Implemented by byb-99d.
       - name: check out the base commit
         run: git checkout "$(jq -r '.fingerprint.commit' internal/bench/baseline.json)"

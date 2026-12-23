@@ -5,8 +5,8 @@ records **why** it was deferred, so the reasoning is available to whoever picks 
 up rather than being rediscovered.
 
 Anything added here should also add a **capability string**, so that documents
-processed before it existed can be identified via `UpgradeCandidates` (see the
-design spec §6). That is the whole point of capability-based provenance: shipping
+processed before it existed can be identified via `UpgradeCandidates`.
+That is the whole point of capability-based provenance: shipping
 one of these should not require re-processing the archive, only the documents it
 would actually improve.
 
@@ -22,7 +22,7 @@ keeps this lossless, so it carries none of the substitution risk of lossy mode
 below.
 
 Compression is substantially better than generic-region coding on text-heavy
-scans, which is most of Kleio's corpus. This is the intended next capability.
+scans, the typical scanned-document corpus. This is the intended next capability.
 
 **This entry is the ENCODER, and `byb-9v0` did not build it.** That bead landed a
 symbol dictionary and text region *decoder*, which belongs to `decode-jbig2`
@@ -47,18 +47,16 @@ exactly the upgrade set.
 
 **Capability string:** none. Do not assign one.
 
-This is what `ocrmypdf --jbig2-lossy` does. Kleio does not use it: Kleio removed
-`--jbig2-lossy` (see `compress_internal_test.go:62`, which asserts its absence),
-and ocrmypdf 17.8.1 ignores the flag as deprecated. It achieves the headline
-~100:1 ratios by unifying glyphs that are *nearly* identical rather than exactly
+This is what `ocrmypdf --jbig2-lossy` does, and ocrmypdf 17.8.1 ignores the flag as
+deprecated. It achieves the headline ~100:1 ratios by unifying glyphs that are *nearly* identical rather than exactly
 identical.
 
 **Why rejected:** it can silently alter document content. The 2013 Xerox scanner
 defect — in which scanned digits were replaced with different digits, producing a
-clean-looking image that was simply wrong — was this mechanism. Kleio is a
-document archive that may hold financial and medical records.
+clean-looking image that was simply wrong — was this mechanism. Byblos output may be kept in a
+document archive that holds important records.
 
-The failure mode is particularly bad here because it is invisible to Kleio's
+The failure mode is particularly bad here because it is invisible to a
 validation gate. That gate detects *degradation* — blur, noise, low OCR
 confidence. Lossy symbol substitution produces output that scores **better** on
 every one of those signals while being factually incorrect. The safeguard cannot
@@ -79,7 +77,7 @@ Lossless bitonal compression, universally supported by every PDF reader ever
 written, and much simpler than any JBIG2 mode.
 
 **Why deferred:** compression is meaningfully worse than JBIG2 generic region, so
-it does not serve Kleio's minimum-size directive. Worth adding only as a
+it does not serve the minimum-size goal. Worth adding only as a
 *compatibility* fallback if a consumer is found that cannot read JBIG2 — which is
 rare, since JBIG2 has been in the PDF specification since 1.4.
 
@@ -122,7 +120,7 @@ page-covering raster on scan-shaped pages, measured on `byb-divert`:
 151 of the 347 files carrying a page-covering scan raster were 100%
 undecodable. On an archive-processed corpus the **input** side is a bigger gate
 than the output side; on the one raw-consumer-scanner corpus it is not a gate at
-all. Settle what Kleio actually ingests before ordering B2 and B3.
+all. Settle what consumers actually ingest before ordering B2 and B3.
 
 **Upgrade path:** documents whose provenance records
 `diverted: unsupported-codec-jbig2` / `-jpx` / `-tiff` nominate only the
@@ -151,7 +149,7 @@ rasterization, colour spaces, shadings, and transparency groups. Plausibly large
 than the OCR engine.
 
 **Do not start this on principle.** Start it only if the instrumented divert rate
-(design spec §2) shows the case is actually common. If it is rare, diverting to
+shows the case is actually common. If it is rare, diverting to
 `needs_review` is the correct permanent answer, and a renderer would be an
 enormous amount of code serving a handful of documents.
 
@@ -161,10 +159,10 @@ renderer described in *this entry* — the one that would rescue
 `ErrNotSingleRaster` pages — remains deferred on the evidence.
 
 `byb-0gm` decided Byblos will render anyway, and that decision **bypasses this
-gate rather than passing it**: it is driven by Kleio rasterizing every
+gate rather than passing it**: it is driven by a consumer rasterizing every
 born-digital document for a 400px thumbnail, which is a different page population
 and a different job from anything this entry describes. Do not read `byb-0gm` as
-having opened this gate. Design spec §2's amendment settles `byb-0gm` at
+having opened this gate. `byb-0gm` is settled at
 **thumbnail fidelity** — page 1, 400px, recognisable rather than faithful — which
 is what keeps the two apart: the renderer *this entry* describes is the archival
 one, and it stays deferred.
@@ -182,7 +180,7 @@ appearance streams into the raster would change the output for those pages.
 Archival-standard conformance: embedded fonts, defined colour spaces, no external
 dependencies, XMP metadata.
 
-**Why deferred:** Kleio has not asked for it. It matters for regulated retention
+**Why deferred:** no consumer has asked for it. It matters for regulated retention
 regimes, so it may become a requirement rather than a nicety — but building it
 speculatively would be guessing at which conformance level (PDF/A-1b, -2b, -3b) is
 actually needed, and they differ.
@@ -197,7 +195,7 @@ Provenance currently lives as JSON under a custom Info-dictionary key. The Info
 dictionary is deprecated in PDF 2.0 in favour of XMP.
 
 **Why deferred:** the Info dictionary works today, is trivially readable, and
-nothing in Kleio requires PDF 2.0 conformance. Revisit alongside PDF/A, which
+nothing consuming Byblos requires PDF 2.0 conformance. Revisit alongside PDF/A, which
 requires XMP anyway.
 
 **Migration note:** `ReadProvenance` should keep reading the Info-dictionary form
@@ -211,15 +209,15 @@ indefinitely, since documents processed by earlier versions will carry it.
 
 Despeckling, border removal, and page-splitting for two-up scans.
 
-**Why deferred:** not urgent, because Kleio's current pipeline gets acceptable
+**Why deferred:** not urgent, because current pipelines get acceptable
 results without it — and aggressive cleanup risks removing real content, which
 needs the same scrutiny as lossy compression.
 
 **Byblos cannot assemble Cadmus's primitives, and this entry used to say it
 could.** Cadmus has the equivalents (morphology, connected components, deskew,
 and a Sauvola binarizer) but they live under `cadmus/internal/imaging/`, which
-Go's `internal/` rule puts out of reach — and design spec §3 forbids the import
-independently. Whatever Byblos builds here, it writes itself. `byb-jj5` is the
+Go's `internal/` rule puts out of reach — and Byblos does not import Cadmus, so each stands
+alone. Whatever Byblos builds here, it writes itself. `byb-jj5` is the
 worked example: it needed a binarizer, Cadmus had one, and Byblos is writing its
 own regardless.
 

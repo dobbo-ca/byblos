@@ -25,7 +25,7 @@ package pdfdoc
 // sample, 61.9% of the 5,063 multi-page documents carry at least one --
 // /PageLabels 35.5%, /StructTreeRoot 23.7%, /Outlines 21.7%, /OpenAction 12.4%,
 // /AcroForm 11.7%, /Names 9.1%. Dropping the entry is honest; carrying a stale
-// one is not. See the design spec's 2026-08-13 amendment.
+// one is not.
 //
 // MEASURED OVER THE PINNED SAMPLE, 9,798 builds: every multi-page document
 // twice, once fully reversed and once with its middle page dropped. 4,899 of the
@@ -201,14 +201,13 @@ func ValidatePages(pages []PageSource) error {
 			// pdfcpu writes and api.Validate then refuses -- the same shape of
 			// failure as /Rotate 45, caught here at the call rather than at
 			// the next reader. An angle outside (-180, 180] is NOT refused:
-			// the arithmetic takes it modulo 360 by construction (design spec
-			// section 2).
+			// the arithmetic takes it modulo 360 by construction).
 			if math.IsNaN(p.Straighten.Deg) || math.IsInf(p.Straighten.Deg, 0) {
 				return fmt.Errorf("byblos/pdfdoc: build from pages: page %d straighten angle %v "+
 					"is not finite", i+1, p.Straighten.Deg)
 			}
 			// Crop is declared in the contract and not implemented in this
-			// version (design spec section 6); refusing it is what lets the
+			// version; refusing it is what lets the
 			// field exist now without a caller silently getting a page that
 			// ignored it.
 			if p.Straighten.Crop != nil {
@@ -471,7 +470,7 @@ func (m *migration) setProperties(properties map[string]string) error {
 //     POSITIONAL -- Provenance.Pages index i describes page i+1 -- so an export
 //     that reorders or omits a page carries a record onto the wrong page.
 //     Re-indexing it is the caller's job; inheriting it silently is worse than
-//     losing it. See the design spec's G3 obligation.
+//     losing it.
 //   - A custom key means whatever the tool that wrote it meant. Guessing that
 //     it survives a page edit is not something this can do.
 var infoCarried = []string{"Title", "Author", "Subject", "Keywords", "Creator"}
@@ -580,7 +579,7 @@ func (m *migration) migratePage(d *doc, p PageSource, nr int) error {
 	out["Parent"] = m.pages
 	// ABSOLUTE, not additive: the caller states the rotation the exported page
 	// must have, and the source page's own /Rotate is replaced rather than
-	// combined. Kleio redelivers a job at least once, so a rotation that
+	// combined. A job queue redelivers a job at least once, so a rotation that
 	// accumulated on each delivery would turn a retry into a defect.
 	out["Rotate"] = types.Integer(p.Rotate)
 	if _, ok := out.Find("MediaBox"); !ok {

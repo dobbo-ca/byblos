@@ -8,7 +8,7 @@ import (
 // capabilityRules maps a capability name to the condition under which *gaining*
 // it would change the output for a document with the given recorded provenance.
 //
-// This is the heart of goal G3. A capability may have a rule long before it has
+// This is the heart of provenance. A capability may have a rule long before it has
 // an implementation — the rules for the FUTURE.md capabilities are here so that
 // shipping one of them requires no change to this table.
 var capabilityRules = map[string]func(*Provenance) bool{

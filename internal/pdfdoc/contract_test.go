@@ -1,7 +1,7 @@
 package pdfdoc
 
-// Step 5 of the straighten design (docs/superpowers/specs/2026-08-14-straighten-design.md
-// section 9): the shared fixture. testdata/straighten/contract.json is the
+// The straighten design's shared
+// fixture. testdata/straighten/contract.json is the
 // contract itself -- neither side of the repository boundary owns it -- so
 // these tests READ the file rather than restating its numbers as Go
 // literals, and a checked-in contract.pdf pins the file byblos actually
@@ -108,8 +108,7 @@ func straightenedMatrix(t *testing.T, c contractCase) matrix {
 
 // TestStraightenWritesTheContractsMatrix pins the emitted cm against
 // contract.json term by term, so a sign flip reports as "cm[1] expected
-// -0.0296662, got +0.0296662" rather than as a pixel diff (design spec
-// section 9).
+// -0.0296662, got +0.0296662" rather than as a pixel diff.
 func TestStraightenWritesTheContractsMatrix(t *testing.T) {
 	c := loadContract(t)
 	for _, tc := range c.Cases {
@@ -149,7 +148,7 @@ func TestStraightenContractCentreIsAFixedPoint(t *testing.T) {
 
 // TestStraightenContractAngleReadsBackFromAtan2 ties the fixture to the sign
 // convention rather than restating it: atan2(b, a) is the exact computation
-// ImageRef.PlacementDeg performs (design spec section 8), so this pins that
+// ImageRef.PlacementDeg performs, so this pins that
 // reading the emitted matrix back through it recovers the case's "deg".
 func TestStraightenContractAngleReadsBackFromAtan2(t *testing.T) {
 	c := loadContract(t)
@@ -187,7 +186,7 @@ func maskVolatileFields(data []byte) []byte {
 // TestContractPDFMatchesWhatByblosWrites regenerates contract.pdf from the
 // contract's first case and compares it byte for byte against the checked-in
 // file, so the fixture also pins the file byblos produces and not only the
-// arithmetic (design spec section 9) -- and the checked-in copy cannot drift
+// arithmetic -- and the checked-in copy cannot drift
 // out from under contract.json unnoticed.
 //
 // RE-PINNED for byb-yul.6: BuildFromPages now writes its own bytes (884 ->

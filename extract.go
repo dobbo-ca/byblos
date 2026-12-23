@@ -30,7 +30,7 @@ import (
 // How much of the page that one image covers is not part of the test, because
 // nothing in the content stream can mark the rest of it (byb-b1.3).
 // PageRaster.CoversPage is what tells the caller. Callers divert such documents for review;
-// design spec section 2 explains why detecting rather than rendering is the
+// detecting rather than rendering is the
 // whole reason this project is tractable.
 //
 // "Visible" is doing work in that sentence. A path painted before the raster
@@ -59,7 +59,7 @@ var ErrUnsupportedImageCodec = errors.New("byblos: page raster uses an image cod
 //	var ref *byblos.RasterRefusal
 //	if errors.As(err, &ref) { ... ref.Reason ... }
 //
-// Kleio's preview handler forwarded err.Error() verbatim into a 422 body
+// A consumer's preview handler forwarded err.Error() verbatim into a 422 body
 // because the fine reason existed only as a text suffix, which made every
 // wording change here a silent break of the tile a user sees.
 //
@@ -137,7 +137,7 @@ const coverTolerancePt = 1.0
 // that hardcodes it drifts (gap G3). A StraightenSpec.Deg wider than this
 // leaves a placement byblos then diverts as rotated, so an editor offering a
 // straighten slider has to clamp to the same number this file diverts on.
-// Kleio hardcoded 2.0 in its slider while this was unexported; read it from
+// A consumer hardcoded 2.0 in its slider while this was unexported; read it from
 // here instead.
 const MaxSkewDeg = 2.0
 
@@ -292,7 +292,7 @@ type PageRaster struct {
 	// the breakdown by subtype.
 	//
 	// Rendering the appearance streams into the raster would be a renderer,
-	// which design spec section 2 puts out of scope.
+	// which is out of scope.
 	DroppedAnnots int
 
 	// Bitonal reports that the source XObject DECLARED one bit per component,
@@ -474,7 +474,7 @@ func ExtractPageRaster(r io.ReadSeeker, page int) (*PageRaster, error) {
 // The checks are placed to keep a cancelled call OUT of the extraction
 // telemetry: a call abandoned because the caller's deadline expired is not a
 // failed extraction, and counting it as one would pollute the divert rate that
-// design spec section 2's premise rests on with what are really worker
+// Byblos's premise rests on with what are really worker
 // timeouts. That is why the pdfdoc.Open error branch re-checks before
 // counting -- a caller that closes the reader on cancel makes Open fail, and
 // without the re-check every timed-out document would land in the counters as
@@ -1329,7 +1329,7 @@ const paintFillTolerancePt = 1.0
 // operator on it: each path's visible ink landed inside an opaque placement
 // painted after it.
 //
-// This is a graphics-state test, not a renderer (design spec section 2). It
+// This is a graphics-state test, not a renderer. It
 // asks only what the content stream and the image dictionaries prove — the
 // order operators were issued in, where their paths landed, what was clipping
 // them, and whether a raster is see-through — and never what any pixel ends up

@@ -1,6 +1,6 @@
 // Command byblos-divert measures how often ExtractPageRaster declines a page.
 //
-// Design spec section 2 makes the entire scope of Byblos conditional on that
+// The entire scope of Byblos is conditional on that
 // case being rare, and FUTURE.md makes a PDF renderer conditional on this
 // number. Run it over a real archive sample before anyone argues from
 // intuition.

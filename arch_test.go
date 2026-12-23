@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// Design spec section 3: pdfcpu is wrapped behind Byblos's own interfaces so
+// pdfcpu is wrapped behind Byblos's own interfaces so
 // that replacing it later is a swap rather than a rewrite. That is only true
 // while exactly one package imports it.
 func TestOnlyPdfdocImportsPdfcpu(t *testing.T) {

@@ -1,14 +1,14 @@
 package pdfdoc
 
 // Font-census reads. This file exists so cmd/byblos-fonts can classify font
-// dicts without importing pdfcpu: design spec section 3 keeps pdfcpu behind
+// dicts without importing pdfcpu: pdfcpu stays behind
 // this package's own types so that replacing it later is a swap rather than a
 // rewrite, and TestOnlyPdfdocImportsPdfcpu enforces it.
 //
 // The split is deliberate. Everything here is a FACT about a font dictionary --
 // what it says, and whether the file could be read at all. Nothing here decides
-// what those facts MEAN; the class letters of the pdftotext scope doc's section
-// 4.1 are policy and live in the command.
+// what those facts MEAN; the font class letters
+// are policy and live in the command.
 
 import (
 	"context"
@@ -89,7 +89,7 @@ func FontDicts(path string) ([]FontFacts, error) {
 // every font dict inside an ObjStm is invisible to it. Neither read is a
 // superset of the other -- either can fail on a file the other handles -- so
 // both are tried and the larger surviving font count wins. That single choice
-// moved the scope doc's dc column from 1,981 dicts / 374 files to 5,408 / 516
+// moved the dc column from 1,981 dicts / 374 files to 5,408 / 516
 // of 520.
 func readBothForFonts(path string) (*model.Context, error) {
 	var best *model.Context

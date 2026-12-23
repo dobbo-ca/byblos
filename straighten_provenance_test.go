@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// byb-16j.4 section 7: PageStraighten is a pointer for the same reason
+// byb-16j.4: PageStraighten is a pointer for the same reason
 // PageGeometry is one -- a 0.0 degree correction is a real measurement, and
 // omitzero on a value type would make it serialize identically to "never
 // straightened". A nil pointer must be omitted; a &{Deg:0} must not.

@@ -56,14 +56,14 @@ func TestAllReturnsTheExpectedCorpus(t *testing.T) {
 //
 // wantNames above already fails when a document is added without being named,
 // so this is not about the corpus changing unnoticed. It is about Count, which
-// is the value the design spec's section 8 row and five doc comments are
+// is the value five doc comments are
 // checked against by TestCorpusCountClaimsMatchTheCorpus in the root package.
 // If Count could drift from All(), the prose would be pinned to a stale number
 // instead of to the corpus, which is the failure byb-a20 exists to stop.
 func TestAllMatchesTheDeclaredCount(t *testing.T) {
 	if got := len(All()); got != Count {
-		t.Errorf("All() returns %d documents; Count says %d. Count is what the design "+
-			"spec's corpus figures are pinned to: update it, then run the root package's "+
+		t.Errorf("All() returns %d documents; Count says %d. Count is what the quoted "+
+			"corpus figures are pinned to: update it, then run the root package's "+
 			"TestCorpusCountClaimsMatchTheCorpus and fix every figure it lists.", got, Count)
 	}
 	if ReadableCount >= Count {
@@ -73,7 +73,7 @@ func TestAllMatchesTheDeclaredCount(t *testing.T) {
 }
 
 // The corpus is a fixture. If it is not byte-stable, the committed poppler
-// goldens in Task 12 stop meaning anything.
+// goldens stop meaning anything.
 func TestGenerationIsDeterministic(t *testing.T) {
 	a, b := All(), All()
 	for i := range a {

@@ -16,7 +16,6 @@ generic-region encoding and symbol-mode decoding, the invisible text layer, PDF 
 structural optimization (including our own Annex F linearizer), and image
 recompression (quantization, downsampling, JPEG recompression) all exist and
 are exported. See
-[the design spec](docs/superpowers/specs/2026-07-27-byblos-design.md) and
 [FUTURE.md](FUTURE.md) for what remains.
 
 ## What makes it tractable

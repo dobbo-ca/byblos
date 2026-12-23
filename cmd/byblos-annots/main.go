@@ -18,8 +18,8 @@
 //   - ExtractedOutside: the subset whose ink lands outside the raster
 //     altogether, in the blank strip byb-b1.3's argument says nothing can mark.
 //
-// No appearance stream is rendered. That is a renderer, and design spec section
-// 2 puts it out of scope; this reads dictionaries only.
+// No appearance stream is rendered. That is a renderer, which is out of
+// scope; this reads dictionaries only.
 //
 //	byblos-annots [-jsonl out.jsonl] <dir>
 package main

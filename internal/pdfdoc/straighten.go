@@ -1,7 +1,7 @@
 package pdfdoc
 
 // The straighten contract and the lossless content matrix (byb-16j.4,
-// byb-16j.2), design spec sections 2-4.
+// byb-16j.2).
 
 import (
 	"context"
@@ -20,8 +20,8 @@ import (
 // of the repository boundary.
 //
 // It is ABSOLUTE. It is the angle from the ORIGINAL page, never a delta on
-// whatever is already applied. kleio redelivers a job at least once
-// (ocr.go:55-60), so a transform that composes with what is already there
+// whatever is already applied. A job queue redelivers a job at least once,
+// so a transform that composes with what is already there
 // corrupts the page on a retry. This is the same argument byb-yul.4 settled
 // for PageSource.Rotate.
 //
@@ -39,7 +39,7 @@ import (
 type StraightenSpec struct {
 	Deg float64
 	// Crop is [llx lly urx ury] in the source page's unrotated PDF user
-	// space (design spec section 6). It is refused when non-nil: cropping
+	// space. It is refused when non-nil: cropping
 	// is not implemented in this version, and refusing is what lets the
 	// field exist in the contract now without a caller silently getting a
 	// page that ignored it.
@@ -86,7 +86,7 @@ func applyStraighten(ctx *model.Context, pages []PageSource) error {
 
 // pageCentre returns the centre of page n's CropBox, or its MediaBox when it
 // declares no CropBox -- the same fallback Page() applies, and the box the
-// design spec's section 3 names as the one byblos itself treats as the page
+// one byblos itself treats as the page
 // (inspect.go:247, extract.go:369, extract.go:523, extract.go:560).
 //
 // migratePage has already given every output page a /MediaBox by the time
@@ -110,7 +110,7 @@ func pageCentre(xt *model.XRefTable, n int) (cx, cy float64, err error) {
 	return (box.LL.X + box.UR.X) / 2, (box.LL.Y + box.UR.Y) / 2, nil
 }
 
-// rotationMatrix is the design spec section 3 matrix for angle tDeg about
+// rotationMatrix is the matrix for angle tDeg about
 // centre (cx, cy):
 //
 //	a =  cos t     c = -sin t     e = cx(1 - cos t) + cy*sin t
@@ -118,7 +118,7 @@ func pageCentre(xt *model.XRefTable, n int) (cx, cy float64, err error) {
 //
 // (cx, cy) is a fixed point of the result: applying it to (cx, cy) returns
 // (cx, cy) unchanged, whatever t is. Rotating about the origin instead was
-// measured to push a placement off the page edge (design spec section 3).
+// measured to push a placement off the page edge.
 func rotationMatrix(tDeg, cx, cy float64) matrix {
 	t := tDeg * math.Pi / 180
 	cosT, sinT := math.Cos(t), math.Sin(t)

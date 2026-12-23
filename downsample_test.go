@@ -14,7 +14,7 @@ import (
 // This file is the RED stage of byb-b3's Downsample. Downsample does not
 // exist yet, so nothing here compiles -- that is the point.
 //
-// Signature (design spec, byb-b3):
+// Signature (byb-b3):
 //
 //	func Downsample(img image.Image, srcDPI, dstDPI float64) (image.Image, error)
 
@@ -56,7 +56,7 @@ func TestDownsampleBadDPIErrors(t *testing.T) {
 
 // TestDownsampleNoOpWhenSrcNotGreaterThanDst checks the design's settled
 // no-op rule: srcDPI <= dstDPI returns the input image unchanged (and
-// specifically does not error -- Kleio's compression ladder must be able to
+// specifically does not error -- a caller's compression ladder must be able to
 // ask for 300 on a 150 DPI scan and get the scan back, not a failure).
 func TestDownsampleNoOpWhenSrcNotGreaterThanDst(t *testing.T) {
 	img := corpus.Scanpage()

@@ -15,7 +15,7 @@ import (
 
 // Version is the Byblos semver recorded in every Provenance. It exists for
 // humans and bug reports; upgrade decisions are driven by Capabilities, not by
-// comparing versions (design spec section 6).
+// comparing versions.
 const Version = "0.2.0"
 
 // Provenance is the record Byblos writes into a processed PDF, as JSON under a
@@ -60,9 +60,9 @@ type Provenance struct {
 	// quality tradeoff" claim above does not hold. It is recorded separately
 	// rather than folded into "rewritten" because the two need different
 	// answers: a caller that re-linearizes downstream can ignore the first and
-	// must act on the second. Kleio's born-digital path exists precisely to
-	// produce linearized files (its compress stage runs ocrmypdf in
-	// linearize-only mode and does nothing else), so a later Optimize pass
+	// must act on the second. A caller's born-digital path may exist precisely to
+	// produce linearized files (for example by running ocrmypdf in
+	// linearize-only mode), so a later Optimize pass
 	// quietly undoing that is a regression byblos must not hide.
 	//
 	// "rewritten-linearized" means Optimize was asked to linearize and did:
@@ -78,7 +78,7 @@ type Provenance struct {
 	// input. Optimize cannot infer that a caller who did not ask to linearize
 	// wanted it, so the delinearizing branch still exists and must still say so.
 	// Deleting the value would silence the exact regression it was added to
-	// make visible, on the exact documents Kleio cares about.
+	// make visible, on the exact documents callers care about.
 	//
 	// Reserve, do not yet emit, "passed-through".
 	//
@@ -127,7 +127,7 @@ type Provenance struct {
 // DroppedAnnots is how many annotations painted on this page and are not in the
 // raster that was stored. Like Placement it is recorded, not applied: the
 // appearance streams are still in the PDF, and drawing them into the raster
-// would be a renderer (design spec section 2). What the record carries is the
+// would be a renderer. What the record carries is the
 // fact that the stored image is not the whole of what a reader would see, so a
 // later pass can find those pages without re-measuring the archive. It is zero
 // for almost every page — byb-b1.11 measured 6 in 18,610 extracted — and
@@ -328,7 +328,7 @@ func Capabilities() []string {
 }
 
 // provenanceKey is the Info-dictionary key a Provenance record is stored
-// under, as JSON (design spec section 6). It is a constant, not a literal at
+// under, as JSON. It is a constant, not a literal at
 // each call site, because ReadProvenance must keep reading it indefinitely --
 // even after some future release moves the write side to XMP, an old document
 // written under this key has to keep giving back its record.
@@ -423,7 +423,7 @@ func RecordExtraction(r io.ReadSeeker) (Provenance, error) {
 // extraction over EVERY page, so it is both the most expensive entry point in
 // the package and the one where a per-page check buys the most: on a long
 // document it is the difference between a worker returning in one page's time
-// and a worker held until the SQS visibility timeout redelivers the same file.
+// and a worker held until the queue visibility timeout redelivers the same file.
 //
 // CANCELLATION LATENCY: one page's extraction -- open, walk, classify, decode
 // -- which is the same indivisible unit ExtractPageRasterContext documents,
@@ -442,7 +442,7 @@ func RecordExtraction(r io.ReadSeeker) (Provenance, error) {
 // admits a page of 67,092,481 pixels, and decoding one costs seconds, so
 // "cancellation stops this within a page" is only a useful promise to a caller
 // who has budgeted SECONDS for that page -- not the milliseconds an ordinary
-// document suggests. A kleio worker whose SQS visibility timeout is shorter
+// document suggests. A worker whose queue visibility timeout is shorter
 // than that will still be redelivered onto the same document, which is the
 // exact failure this bead exists to prevent, so the timeout has to be set
 // against the hostile number. See TestCancellationLatencyOnAHostilePage and
@@ -497,8 +497,7 @@ func RecordExtractionLimits(ctx context.Context, r io.ReadSeeker, lim Limits) (P
 			// Straightened is carried forward regardless of Diverted: it is
 			// not derivable from the document, and a page that diverts has
 			// its other fields zeroed by extractPage -- the same divert this
-			// marker exists to explain would otherwise destroy it (byb-16j.4
-			// section 7).
+			// marker exists to explain would otherwise destroy it (byb-16j.4).
 			rec.Straightened = old.Pages[n-1].Straightened
 		}
 		p.Pages = append(p.Pages, rec)

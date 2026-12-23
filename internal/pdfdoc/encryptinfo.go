@@ -1,8 +1,8 @@
 package pdfdoc
 
 // Encrypt-census reads. This file exists so cmd/byblos-encrypt-census can
-// classify a document's /Encrypt shape without importing pdfcpu itself: design
-// spec section 3 keeps pdfcpu behind this package's own types, and
+// classify a document's /Encrypt shape without importing pdfcpu itself:
+// pdfcpu stays behind this package's own types, and
 // TestOnlyPdfdocImportsPdfcpu enforces it. Same split as fontcensus.go.
 
 import (

@@ -26,8 +26,8 @@ import (
 // extraction into the jbig2 encode's numbers would make the encode's own size
 // and memory unreadable. So Prepare gets its own sample, under the capability
 // name "<capability>" + bench.PrepareSuffix. The scorer needs no change to read
-// it, because a capability's weight is its measured share of each metric (spec
-// section 5.2) -- the new pairs earn their weight from what they actually cost,
+// it, because a capability's weight is its measured share of each
+// metric -- the new pairs earn their weight from what they actually cost,
 // and MetricWeights is untouched.
 //
 // A Prepare sample carries no size. Prepare returns a prepared input, not an

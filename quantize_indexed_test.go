@@ -23,7 +23,7 @@ import (
 // a stub that always errors (see quantize_indexed.go), so nothing here is
 // green yet -- that is the point.
 //
-// Signature (design spec, byb-96p):
+// Signature (byb-96p):
 //
 //	func QuantizeIndexed(img image.Image, colors int) (EncodedImage, error)
 //
@@ -82,7 +82,7 @@ func quantizePNGPalette(t *testing.T, img image.Image, n int) *image.Paletted {
 // randomIndexedFixture returns a 200x200 image whose 256 distinct RGB
 // colours are assigned near-uniformly at random, so the quantized index
 // stream is high-entropy and does not compress away. Measured via a
-// throwaway probe (scratchpad/probe4_test.go, byb-96p RED stage): running
+// throwaway probe (byb-96p RED stage): running
 // QuantizePNG on this exact fixture at 256 colours produces a 41075-byte PNG
 // containing 2 IDAT chunks -- comfortably past image/png's 32KB
 // (1<<15) IDAT-chunk buffer (image/png/writer.go: bufio.NewWriterSize(e,
@@ -568,7 +568,7 @@ func TestQuantizeIndexedDataIsCompressed(t *testing.T) {
 // --- test 5: DecodeParms, pinned to measured values -------------------------
 
 // TestQuantizeIndexedDecodeParms pins /DecodeParms to what a probe (see
-// scratchpad/probe.go, byb-96p RED stage) actually measured Go's image/png
+// byb-96p RED stage) actually measured Go's image/png
 // encoder choosing for these palette sizes: bit depth 1/2/4/8 for palette
 // lengths (2]/(2,4]/(4,16]/(16,256], not always 8. corpus.Photo() has far
 // more than 256 distinct colours, so median cut saturates to exactly

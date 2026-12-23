@@ -33,7 +33,7 @@ func TestParseProcIO(t *testing.T) {
 	}
 }
 
-// TestParseProcIOIncomplete pins the rule from design spec section 5.1: a
+// TestParseProcIOIncomplete pins the rule that a
 // partial read is reported as unusable, never as zero. Zero would look like a
 // capability that touched no disk, which is a claim, not an absence.
 func TestParseProcIOIncomplete(t *testing.T) {

@@ -13,7 +13,7 @@ import (
 var ErrStaleBaseline = errors.New("bench: baseline does not match the current run")
 
 // Fingerprint is what a baseline's numbers depend on. Every field must match
-// for the stored metrics to be usable -- design spec section 5.3.
+// for the stored metrics to be usable.
 type Fingerprint struct {
 	BenchSetSHA256 string `json:"bench_set_sha256"`
 	HarnessSHA256  string `json:"harness_sha256"`
@@ -66,7 +66,7 @@ func BaselineFrom(r Run, f Fingerprint) Baseline {
 //
 // Rather than pretend otherwise, the baseline records how much each
 // (capability, metric) actually moved when nothing changed, and Score treats a
-// delta inside that band as noise. That is the same rule design spec section 6
+// delta inside that band as noise. That is the same rule Score
 // already applies to latency, generalised to every metric now that latency is
 // known not to be the only unstable one.
 //
@@ -139,7 +139,7 @@ func BaselineFromRuns(runs []Run, f Fingerprint) Baseline {
 	return b
 }
 
-// Validate applies the four checks of design spec section 5.3.
+// Validate applies the four baseline checks.
 //
 // isAncestor reports whether the baseline's commit is an ancestor of the
 // current merge base. It is a parameter rather than a git call so this package

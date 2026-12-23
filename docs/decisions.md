@@ -15,7 +15,7 @@ the caps under a budget, so its output could differ from the one-shot path.
 
 Bound: the unreserved parse memory is limited by the existing object-count and file-size caps
 (`Limits`), the same bound the one-shot path relies on; it only lives longer, for the life of the
-`Document`. Accepted by the kleio primary review session on 2026-11-13, byblos#141.
+`Document`. Accepted in review on 2026-11-13, byblos#141.
 
 ## JBIG2 through jbig2-go: two accepted deviations (2026-11-13)
 
@@ -34,4 +34,4 @@ differ from the decoder this replaced:
    Under a normal budget the result is the old one (`unsupported-codec-jbig2`). Only under a byblos
    budget below the decode bound does it become a permanent `*LimitError` instead.
 
-Accepted by the kleio primary review session on 2026-11-13, byblos#146.
+Accepted in review on 2026-11-13, byblos#146.

@@ -15,7 +15,7 @@
 set -euo pipefail
 
 COLL="$1"; N="$2"; OUT="$3"; SEED="${4:-20260730}"
-UA="byblos-corpus/1.0 (chris@dobbo.ca)"
+UA="byblos-corpus/1.0 (+https://github.com/dobbo-ca/byblos)"
 IDS_DIR="$(dirname "$OUT")/../ids"
 mkdir -p "$OUT" "$IDS_DIR"
 IDS="$IDS_DIR/.ids-$COLL.txt"

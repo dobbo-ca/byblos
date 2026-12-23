@@ -1,7 +1,7 @@
 # Rebuilding the measurement sample
 
 The B1 beads (byb-b1.1 through byb-b1.6) were each measured against a real
-archive sample of 72,892 pages. That sample lived in a session scratchpad and is
+archive sample of 72,892 pages. That sample lived in a temporary directory and is
 gone; byb-b1.9 exists because of it. The scripts here are the half that should
 have survived.
 

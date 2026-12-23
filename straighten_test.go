@@ -1,7 +1,7 @@
 package byblos
 
-// Step 4 of the straighten design (docs/superpowers/specs/2026-08-14-straighten-design.md
-// section 2, "Absolute is ENFORCED, not assumed"): the root package is where
+// "Absolute is ENFORCED,
+// not assumed": the root package is where
 // the enforcement lives, because it is the one place that has both the
 // caller's absolute request and the source's prior provenance record.
 
@@ -27,7 +27,7 @@ func placementDegOf(t *testing.T, out []byte) float64 {
 	return pages[0].Images[0].PlacementDeg
 }
 
-// TestStraightenIsAbsolute pins byb-yul.4's redelivery argument: kleio may
+// TestStraightenIsAbsolute pins byb-yul.4's redelivery argument: a caller may
 // call BuildFromPages twice against the SAME pristine source with the same
 // absolute Deg -- a retry, not a compounding correction -- and both calls
 // must land on the identical placement rather than the second one doubling
@@ -121,7 +121,7 @@ func TestStraightenOnAlreadyStraightenedSourceAppliesTheDifference(t *testing.T)
 	})
 }
 
-// TestStraightenRecordsAppliedCapability pins design spec section 7's other
+// TestStraightenRecordsAppliedCapability pins the other
 // route: Applied must gain the bare "straighten" capability, so
 // anyPageApplied("straighten") (upgrade.go) works. Straightened alone is not
 // enough -- Applied is the field every existing capability check reads.
@@ -209,7 +209,7 @@ func TestStraightenTreatsUnreadableProvenanceAsUnstraightened(t *testing.T) {
 }
 
 // TestStraightenAcceptsAnAngleOutsideOneTurn pins what the design deliberately
-// does NOT refuse (section 2, "What validate rejects"). An angle past +-180 is
+// does NOT refuse. An angle past +-180 is
 // legal: the rotation matrix takes it modulo 360 by construction, so 363.2 and
 // 3.2 are the same page. This is unlike PageSource.Rotate, whose refusal exists
 // because the value is written into the file verbatim and pdfcpu then rejects

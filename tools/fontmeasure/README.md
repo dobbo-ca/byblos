@@ -5,8 +5,7 @@ synthesised face distinguishable from a substituted real one?** 47.8% of page-1
 font uses across the corpus embed no font program, so the answer decides whether
 byblos must bundle font binaries.
 
-Result: **yes, distinguishable at 400px.** See
-`docs/superpowers/specs/2026-08-07-font-substitution.md`.
+Result: **yes, distinguishable at 400px.**
 
 ## The design constraint that matters
 

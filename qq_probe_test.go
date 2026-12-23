@@ -5,7 +5,7 @@ package byblos
 // pdfdoc.WrapContent (internal/pdfdoc/text.go:399-449) before straightening
 // writes a single byte.
 //
-// Spec section 5 names this refusal explicitly: "This refusal is unpriced.
+// This refusal was recorded as open: "This refusal is unpriced.
 // Nothing in the repository can currently detect an unbalanced content stream,
 // and nobody has counted them." This probe is that count.
 //

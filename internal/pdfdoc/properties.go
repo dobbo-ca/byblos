@@ -4,7 +4,7 @@ package pdfdoc
 // are a thin wrapper over pdfcpu's own api.AddProperties/api.Properties: the
 // byblos package marshals a Provenance record to JSON and hands it here as a
 // single key/value pair, so this package never needs to know that record's
-// shape (design spec section 3 — pdfcpu stays behind pdfdoc alone).
+// shape (pdfcpu stays behind pdfdoc alone).
 //
 // Unlike Open, these validate. api.AddProperties and api.Properties both call
 // ReadValidateAndOptimize internally and neither offers a non-validating path

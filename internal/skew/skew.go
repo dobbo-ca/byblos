@@ -11,7 +11,7 @@
 //     crooked. Nothing in byblos can see it. This package can.
 //
 // IT IS A MEASURING INSTRUMENT, NOT A CORRECTION. Nothing here rotates, resamples
-// or writes anything; byblos still never renders (design spec section 2). The
+// or writes anything; byblos still never renders. The
 // estimate is a number a census divides pages by, and byb-16j gates the whole
 // straightening tree on that census.
 //
@@ -131,7 +131,7 @@ type Estimate struct {
 // The search. Range and steps are constants rather than options because a census
 // that lets each caller pick its own grid cannot pool its rows.
 const (
-	// searchDeg is the half-range. Chris asked for 1 to 10 degrees and the census
+	// searchDeg is the half-range. The requirement is 1 to 10 degrees and the census
 	// must count what is past that as well, so the grid reaches 15 and anything
 	// beyond it is reported AT the rail rather than wrapped -- see estimate.
 	searchDeg = 15.0

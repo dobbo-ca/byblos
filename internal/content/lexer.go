@@ -2,7 +2,7 @@
 //
 // pdfcpu decodes content streams but does not tokenize them, so Byblos needs
 // its own operator-level parser. It is the only way to tell a clean
-// page-covering scan from a page carrying an overlay (design spec section 2):
+// page-covering scan from a page carrying an overlay:
 // an image count alone cannot, because an overlay commonly lives inside a Form
 // XObject that the page's image count never sees.
 //

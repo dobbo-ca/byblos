@@ -6,7 +6,7 @@ package render
 // PDF names a face and expects the consumer to supply glyphs. Per the
 // byb-8b9.6 decision (arm (a), measured), byblos bundles the metric-compatible
 // Liberation faces (SIL OFL 1.1 -- the licence file sits beside the TTFs and
-// clears design spec section 10's MPL bar; pdf.js ships Liberation Sans for
+// clears the project's MPL bar; pdf.js ships Liberation Sans for
 // exactly this purpose) and substitutes by name, falling back to the
 // /FontDescriptor flag bits for names it does not know.
 //

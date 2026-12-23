@@ -7,7 +7,7 @@ for `BuildPage.Rotate`.
 (`testdata/img2pdf/oracle.json`).
 
 **Ambiguous files** get rotation 0 and `Orientation.Ambiguous = true`, whatever
-img2pdf makes of them (owner decision 2026-11-09). Ambiguous means the
+img2pdf makes of them (decided in review 2026-11-09). Ambiguous means the
 orientation metadata is:
 
 - duplicated: more than one eXIf chunk, `exif` tEXt, `Raw profile type exif`
@@ -32,7 +32,7 @@ orientation metadata is:
 - an iTXt chunk (of a key we read) whose language, translated key or text is
   not valid UTF-8.
 
-kleio records it as `ingest.orientation=ambiguous` in `inproc_route`.
+A caller should record it as ambiguous.
 
 **Parked** (an error, as img2pdf refuses the file for a real defect): a bad CRC
 on a chunk before the first IDAT; PNG text past `MaxPNGTextBytes` (64 MiB;

@@ -4,7 +4,7 @@
 // Byblos extracts rather than renders. Scanned pages are overwhelmingly one
 // page-covering image per page, which requires extraction rather than
 // rendering; pages that are not are detected and reported with
-// ErrNotSingleRaster rather than guessed at. See docs/superpowers/specs.
+// ErrNotSingleRaster rather than guessed at.
 //
 // It does also render, at thumbnail fidelity and no further: RenderPage
 // rasterises a page to a given long edge, recognisable rather than faithful.

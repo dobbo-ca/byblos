@@ -10,11 +10,11 @@ import (
 	"syscall"
 )
 
-// ProcIO holds the three /proc/self/io counters design spec section 2 scores:
+// ProcIO holds the three /proc/self/io counters the objective scores:
 // wchar for bytes written, syscw and syscr for write and read syscall counts.
 //
 // All three are deterministic for the same code over the same input, which is
-// what lets them live in the committed baseline (spec section 5.3).
+// what lets them live in the committed baseline.
 type ProcIO struct {
 	WChar int64
 	SysCW int64
@@ -69,7 +69,7 @@ func parseProcIO(r io.Reader) (ProcIO, bool) {
 // PeakRSS returns ru_maxrss and the unit it is expressed in.
 //
 // Linux reports kilobytes and Darwin reports bytes. The value is informational
-// only -- design spec section 2 scores memory on runtime.MemStats.TotalAlloc,
+// only -- the objective scores memory on runtime.MemStats.TotalAlloc,
 // because peak RSS depends on when the garbage collector happened to run -- so
 // it is recorded with its unit rather than normalised into a number that would
 // invite comparison across platforms.

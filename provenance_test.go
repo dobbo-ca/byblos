@@ -52,7 +52,7 @@ func TestCapabilitiesContainsB3Set(t *testing.T) {
 }
 
 // The PDF carries provenance as JSON under a custom Info-dictionary key
-// (design spec section 6), so the round trip must be exact.
+// so the round trip must be exact.
 func TestProvenanceJSONRoundTrip(t *testing.T) {
 	in := &Provenance{
 		Version:      Version,

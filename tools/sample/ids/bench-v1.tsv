@@ -2,10 +2,10 @@
 #
 # ia-06043926.cn.pdf is EXCLUDED and must not be added back. archive.org
 # carries no rights statement and no date for that item, so there is nothing
-# on which to base republication from a public repository. Design spec
-# 2026-08-11-bench-map-design.md section 4.3. It stays in the local sample.
+# on which to base republication from a public repository. It stays in the
+# local sample.
 #
-# The exclusion costs the set its only CJK document; section 4.3 records that
+# The exclusion costs the set its only CJK document, recorded
 # as a known gap for bench-v2, not as an oversight.
 #
 # Every value below is copied from ~/.byblos-sample/manifest.tsv, not

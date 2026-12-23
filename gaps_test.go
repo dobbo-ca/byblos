@@ -9,10 +9,9 @@ import (
 	"testing"
 )
 
-// The three gaps the kleio page-editing lane hit against v0.3.0 and the seams
+// The three gaps a page-editing consumer hit against v0.3.0 and the seams
 // that close them: G3 (MaxSkewDeg exported), G4 (RasterRefusal), G2
-// (ValidatePages). The gap list is kleio
-// docs/superpowers/notes/2026-08-17-byblos-page-editing-gaps.md.
+// (ValidatePages).
 
 // --- G4: the refusal reason is a type ---------------------------------------
 
@@ -70,7 +69,7 @@ func TestRasterRefusalCarriesTheReason(t *testing.T) {
 
 // A consumer testing its own refusal handling can only build the exported
 // fields, because the wrapped chain is unexported. That has to work rather
-// than nil-panic: kleio's preview handler has exactly this test.
+// than nil-panic: a consumer's preview handler has exactly this test.
 func TestRasterRefusalHandBuiltDoesNotPanic(t *testing.T) {
 	ref := &RasterRefusal{Page: 3, Reason: "vector-paint", Class: "not-single-raster"}
 	if got := ref.Error(); !strings.Contains(got, "vector-paint") {
@@ -86,7 +85,7 @@ func TestRasterRefusalHandBuiltDoesNotPanic(t *testing.T) {
 	}
 }
 
-// The sentinels are what kleio's 422-vs-500 split branches on today, and
+// The sentinels are what a consumer's 422-vs-500 split branches on, and
 // RasterRefusal must not have moved them out of reach.
 func TestRasterRefusalKeepsTheSentinelsReachable(t *testing.T) {
 	for _, tc := range []struct {
@@ -135,8 +134,8 @@ func TestRasterRefusalClassMatchesTheProvenanceRecord(t *testing.T) {
 // both, which is what skewDegrees is compared against here.
 func TestMaxSkewDegIsTheDivertThreshold(t *testing.T) {
 	if MaxSkewDeg != 2.0 {
-		t.Errorf("MaxSkewDeg = %v; kleio's editor pinned 2.0 while this was unexported "+
-			"(gap G3), so a change here is a change kleio has to be told about", MaxSkewDeg)
+		t.Errorf("MaxSkewDeg = %v; a consumer's editor pinned 2.0 while this was unexported "+
+			"(gap G3), so a change here is a change consumers have to be told about", MaxSkewDeg)
 	}
 	// Just inside diverts nothing; just outside diverts. Anything else means
 	// the exported number is not the number that decides.

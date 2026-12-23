@@ -1,7 +1,7 @@
 package pdfdoc
 
-// Step 1 of the straighten design (docs/superpowers/specs/2026-08-14-straighten-design.md
-// section 5): WrapContent and its q/Q guard.
+// WrapContent and its q/Q
+// guard.
 //
 // These tests build the four /Contents shapes directly on an opened *doc,
 // using pdfcpu types the same way TestAddFontResourceEmbedsFontFile2Hermetically
@@ -91,8 +91,8 @@ func setContentsIndirectStream(t *testing.T, d Doc, n int, ref types.IndirectRef
 }
 
 // setContentsIndirectArray points /Contents at an indirect reference to an
-// ARRAY of streams -- the "IndirectRef to an array" shape, the one the spec
-// calls a known trap.
+// ARRAY of streams -- the "IndirectRef to an array" shape, a
+// known trap.
 func setContentsIndirectArray(t *testing.T, d Doc, n int, refs ...types.IndirectRef) types.IndirectRef {
 	t.Helper()
 	pd, xt := pageDict(t, d, n)
@@ -119,8 +119,8 @@ func clearContents(t *testing.T, d Doc, n int) {
 const beforeOps = "q 1 0 0 1 5 5 cm"
 const afterOps = "Q"
 
-// TestWrapContentWrapsAContentsArray covers all four /Contents shapes from
-// the spec's table (design spec section 5), asserting the resulting shape
+// TestWrapContentWrapsAContentsArray covers all four /Contents shapes,
+// asserting the resulting shape
 // AND that the existing stream(s) survive unwrapped and byte-identical.
 func TestWrapContentWrapsAContentsArray(t *testing.T) {
 	orig := []byte("q 306 0 0 396 0 0 cm /Im0 Do Q\n")
@@ -202,7 +202,7 @@ func TestWrapContentWrapsAContentsArray(t *testing.T) {
 		// object -- WrapContent extends the array in place rather than
 		// wrapping it in a new outer array, which would point /Contents at
 		// an array containing that array and silently discard the whole
-		// page (spec section 5, "the indirect-ref-to-array case").
+		// page (the indirect-ref-to-array case).
 		gotRef, ok := pd["Contents"].(types.IndirectRef)
 		if !ok || gotRef != arrRef {
 			t.Fatalf("/Contents = %v (%T), want the untouched array reference %v", pd["Contents"], pd["Contents"], arrRef)

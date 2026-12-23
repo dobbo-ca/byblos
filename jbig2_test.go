@@ -5,8 +5,8 @@ import (
 	"testing"
 )
 
-// The capability string is what UpgradeCandidates keys on (design spec section
-// 6), so it is API surface and must not drift.
+// The capability string is what UpgradeCandidates keys on,
+// so it is API surface and must not drift.
 func TestCapabilityStringIsStable(t *testing.T) {
 	if CapabilityJBIG2Generic != "jbig2-generic" {
 		t.Errorf("CapabilityJBIG2Generic = %q; want %q", CapabilityJBIG2Generic, "jbig2-generic")

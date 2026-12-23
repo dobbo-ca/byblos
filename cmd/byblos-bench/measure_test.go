@@ -40,7 +40,7 @@ func TestMeasureRecordsDeterministicMetrics(t *testing.T) {
 }
 
 // TestMeasureTimesOnlyWhenAsked pins that repetitions are spent only on the
-// capabilities a diff touches (spec section 5.3).
+// capabilities a diff touches.
 func TestMeasureTimesOnlyWhenAsked(t *testing.T) {
 	doc, _ := corpus.ByName("scan")
 

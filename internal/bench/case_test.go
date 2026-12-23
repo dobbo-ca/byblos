@@ -49,7 +49,7 @@ func TestCasesRunOnTheGeneratedCorpus(t *testing.T) {
 	}
 }
 
-// TestJPEGQualityIsPinned pins design spec section 3.3: the lossy pass runs at
+// TestJPEGQualityIsPinned pins that the lossy pass runs at
 // a fixed quality so a size win can never come from discarding more image.
 func TestJPEGQualityIsPinned(t *testing.T) {
 	if bench.JPEGQuality != 75 {

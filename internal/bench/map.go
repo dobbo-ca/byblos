@@ -1,7 +1,5 @@
 // Package bench measures what each shipped byblos capability costs, so that a
 // change can be scored against a committed baseline rather than argued about.
-//
-// See docs/superpowers/specs/2026-08-11-bench-map-design.md.
 package bench
 
 // PrepareSuffix names the sample that measures a capability's Case.Prepare
@@ -17,7 +15,7 @@ const PrepareSuffix = ":prepare"
 // Target names the benchmark that measures one capability's cost.
 //
 // Weights are NOT stored here. A capability's weight is its measured share of
-// the objective (spec section 5.2), so storing one would be storing a stale
+// the objective, so storing one would be storing a stale
 // copy of something the harness recomputes. What is stored is which slice of
 // the bench set exercises the capability, and an optional hand multiplier that
 // must state its reason.

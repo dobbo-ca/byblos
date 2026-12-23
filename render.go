@@ -18,8 +18,8 @@ import (
 // longEdgePx pixels, and is the exported entry point to the renderer byb-8b9
 // built (byb-547). page is 1-based.
 //
-// WHAT FIDELITY THIS IS. Thumbnail fidelity, the target design spec §2's
-// 2026-08-03 amendment chose: recognisable rather than faithful. There is no
+// WHAT FIDELITY THIS IS. Thumbnail fidelity,
+// chosen as recognisable rather than faithful. There is no
 // colour management, no transparency group, no shading and no JBIG2 or JPX
 // image XObject — a page element this stage cannot draw is skipped, and the
 // rest of the page still renders. Measured against pdftoppm at 400px over 283

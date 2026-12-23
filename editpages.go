@@ -1,16 +1,16 @@
 package byblos
 
-// BuildFromPages is design spec goal G4: materialise a document from a page
+// BuildFromPages materialises a document from a page
 // sequence (byb-yul.4).
 //
 // It is the whole edit vocabulary in one call. Deleting a page is omitting it
 // from the sequence, reordering is ordering the sequence, inserting is naming a
 // different Source, and rotating is a field. Byblos never mutates a stored
-// document: Kleio holds the sequence and an export builds a new document from
+// document: a caller holds the sequence and an export builds a new document from
 // it, which is what makes an export impossible to half-succeed.
 //
 // The object-graph migration is internal/pdfdoc's (buildpages.go). This file is
-// the G3 half -- carrying each page's provenance record to its NEW index -- and
+// the provenance half -- carrying each page's provenance record to its NEW index -- and
 // it is not a formality. Provenance.Pages is positional with no page identity,
 // so an export that left the slice alone would describe every page after the
 // first edit wrongly.
@@ -29,7 +29,7 @@ import (
 
 // PageSource names one page of one document, and the rotation to give it.
 // Aliased from the write seam for the reason EncodedImage is (build.go):
-// internal packages are unreachable from Kleio, and a parallel type would be a
+// internal packages are unreachable from callers, and a parallel type would be a
 // second thing to keep in step.
 type PageSource = pdfdoc.PageSource
 
@@ -57,8 +57,8 @@ const divertedNotRecorded = "source-unrecorded"
 // ValidatePages reports whether BuildFromPages would refuse pages before it
 // opened a single source (gap G2).
 //
-// IT IS THE CHECK A REQUEST HANDLER CAN AFFORD. Kleio accepts an edit list at
-// PUT time and materialises it later, in a worker, off a queue — so a list
+// IT IS THE CHECK A REQUEST HANDLER CAN AFFORD. A caller may accept an edit list at
+// request time and materialise it later, in a worker, off a queue — so a list
 // BuildFromPages refuses surfaces as a failed export minutes later rather than
 // as a 422 the editor can show. This is the half of that refusal that needs no
 // document, no download and no build: the sequence is non-empty, every page
@@ -101,8 +101,7 @@ func ValidatePages(pages []PageSource) error {
 // NOT come with it: outlines, page labels, the structure tree, form fields and
 // named destinations are dropped, because they describe the page SET or the page
 // ORDER and an edit makes them silently wrong. Measured over the pinned sample,
-// 61.9% of multi-page documents carry at least one such entry. See the design
-// spec's 2026-08-13 amendment.
+// 61.9% of multi-page documents carry at least one such entry.
 //
 // OUTPUT IS NOT BYTE-STABLE and must not be treated as though it were. Two
 // builds of one sequence differ in object numbering and in length. Content-
@@ -159,7 +158,7 @@ func BuildFromPagesLimits(ctx context.Context, w io.Writer, pages []PageSource, 
 	// whose provenance cannot be read fails the call rather than producing a
 	// document with a record that silently describes the wrong pages. It also
 	// puts the OLD Straightened.Deg in hand at exactly the moment the
-	// enforced-absolute rule needs it (design spec section 2): deltas[i] is
+	// enforced-absolute rule needs it: deltas[i] is
 	// the increment straighten actually has to apply to page i, having
 	// already subtracted whatever that page's provenance recorded.
 	record, deltas, err := buildRecord(ctx, pages)
@@ -213,7 +212,7 @@ func BuildFromPagesLimits(ctx context.Context, w io.Writer, pages []PageSource, 
 
 // buildRecord assembles the exported document's provenance from its sources',
 // and the per-page straighten INCREMENT the enforced-absolute rule requires
-// (design spec section 2): deltas[i] is p.Straighten.Deg minus whatever page
+// deltas[i] is p.Straighten.Deg minus whatever page
 // i's source provenance already recorded as Straightened.Deg, defaulting to
 // zero for a source with no readable record -- the only safe default, being
 // what every document byblos has never seen looks like.

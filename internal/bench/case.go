@@ -23,7 +23,7 @@ var ErrIneligible = errors.New("bench: document is ineligible for this capabilit
 // It is a constant rather than a parameter because it governs how much of the
 // image is discarded. A candidate that lowered it would post a large size win
 // for strictly worse output, which is the one way this harness could be made to
-// reward damage (spec section 6, rule 3).
+// reward damage.
 const JPEGQuality = 75
 
 // Case is how one capability is exercised.

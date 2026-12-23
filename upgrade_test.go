@@ -12,7 +12,7 @@ func TestUpgradeCandidates(t *testing.T) {
 		current []string
 		want    []string
 	}{
-		// --- the three cases from design spec section 6 ---
+		// --- the three base cases ---
 		{
 			name: "applied jbig2-generic, new jbig2-symbol: yes, smaller output",
 			prov: &Provenance{

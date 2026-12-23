@@ -41,7 +41,7 @@ func TestDefaultLimit(t *testing.T) {
 	}
 }
 
-// 9A.4 item 3: many operations under one limit never hold more than it.
+// Many operations under one limit never hold more than it.
 func TestBudgetHolds(t *testing.T) {
 	prev := SetMemoryLimit(100)
 	defer SetMemoryLimit(prev)

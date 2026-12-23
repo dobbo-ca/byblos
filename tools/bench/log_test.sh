@@ -22,8 +22,8 @@ no() {
   echo "     ${2//$'\n'/$'\n'     }"
 }
 
-# A bare repository holding an empty orphan bench-attempts, exactly as task 10
-# step 1 creates it on the real remote.
+# A bare repository holding an empty orphan bench-attempts, exactly as it
+# was created on the real remote.
 new_remote() {
   local d
   d="$(mktemp -d)"

@@ -95,7 +95,7 @@ type ImageRef struct {
 	// ("DeviceGray", "DeviceRGB", "DeviceCMYK"), resolved through the cross-
 	// reference table; "" for an array (Indexed, ICCBased, ...), a missing entry
 	// or an inline image. BPC is its /BitsPerComponent, 0 when absent. They let a
-	// caller size a decode before it runs (kleio's planes reservation).
+	// caller size a decode before it runs (for example to reserve planes).
 	ColorSpace    string
 	BPC           int
 	Filter        string // the stored raster's declared codec; "" when it declares none
@@ -141,7 +141,7 @@ type ImageRef struct {
 // TextChars counts the bytes shown by the page's text operators, including
 // text reached through Form XObjects. It is a born-digital signal, not a text
 // extractor: it counts stored code units, not Unicode code points, and it does
-// not decode fonts. Byblos never recognizes text (design spec section 3).
+// not decode fonts. Byblos never recognizes text.
 //
 // Diagnostics holds what byblos had to work around on this page, and is empty
 // for the overwhelming majority of pages. A page carrying one was still read.

@@ -23,7 +23,7 @@ import (
 // truncated mid-body.
 //
 // THESE ARE THE SINGLE SOURCE OF THE TWO NUMBERS. Both are quoted in prose all
-// over the tree -- the design spec's section 8 acceptance row, and doc comments
+// over the tree, in doc comments
 // in optimize.go, optimize_test.go, stamp_test.go and linearize_test.go -- and
 // every one of those said 27 through three successive documentation
 // reconciliations while the corpus grew, because nothing connected the prose to
@@ -32,7 +32,7 @@ import (
 // Adding a document is therefore two edits and no more: put it in All(), and
 // bump the constant here. TestAllMatchesTheDeclaredCount (this package) and
 // TestCorpusReadableCountIsWhatTheCorpusDeclares plus
-// TestCorpusCountClaimsMatchTheCorpus (root package, designspec_pin_test.go)
+// TestCorpusCountClaimsMatchTheCorpus (root package, corpus_pin_test.go)
 // then fail until every quoted figure in the tree agrees.
 const (
 	Count         = 37
@@ -945,7 +945,7 @@ func pageTwoStopsMidStream() []byte {
 // pdfcpu deduplicates byte-identical image XObjects in its optimize pass, so
 // an extraction path that asks pdfcpu "which image objects are on page 2?"
 // gets page 1's object number back and then cannot find it in the page's own
-// resource dictionary. Task 8 resolves the image through the page's resources
+// resource dictionary. Extraction resolves the image through the page's resources
 // instead; this document is the regression guard for that decision, and the
 // duplex-scanner blank-back-page case in its own right.
 func dupRaster() []byte {

@@ -16,7 +16,7 @@ import (
 // This file is the RED stage of byb-b3's QuantizePNG. QuantizePNG does not
 // exist yet, so nothing here compiles -- that is the point.
 //
-// Signature (design spec, byb-b3):
+// Signature (byb-b3):
 //
 //	func QuantizePNG(img image.Image, colors int) ([]byte, error)
 

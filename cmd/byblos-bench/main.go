@@ -1,8 +1,7 @@
 // Command byblos-bench measures what each shipped byblos capability costs and
 // scores one measurement against another.
 //
-// It is test tooling, not part of the library. See
-// docs/superpowers/specs/2026-08-11-bench-map-design.md.
+// It is test tooling, not part of the library.
 package main
 
 import (
@@ -196,7 +195,7 @@ func fork(self, capability, doc string, reps int) ([]bench.Sample, error) {
 // baseline.
 //
 // N must be at least 3. One run cannot show how much a number moves on its own,
-// and design spec section 2.1 measured that several of them move: without the
+// and several of them have been measured to move: without the
 // spreads these repetitions produce, a candidate that changed nothing can pass
 // on jitter.
 func cmdBaseline(args []string) error {

@@ -50,9 +50,9 @@ type Font struct {
 	// marking it Type0 inks every glyph where poppler inks none: 11.49% pixel
 	// disagreement against 3.08% for drawing nothing, on rasters that share
 	// no ink at all. That is byb-8b9's own deferral of vertical layout
-	// (pdftotext-scope spec section 3, "bidi and vertical writing"; C7), not
-	// a reversal of it -- the 0.65% this comment used to cite is section 3's
-	// class-F figure for predefined CJK CMaps, which the spec says must not
+	// ("bidi and vertical writing"; C7), not
+	// a reversal of it -- the 0.65% this comment used to cite is the
+	// class-F figure for predefined CJK CMaps, which must not
 	// be read as sizing CJK. Measured instead: a census of all 5,672
 	// pinned-sample documents finds 0 Identity-V among 4,482 Type0 dicts.
 	// See RenderFont in pdfdoc.go.
