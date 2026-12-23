@@ -840,7 +840,11 @@ func (d *doc) pageContents(pd types.Dict) (content []byte, recovered bool, err e
 				recovered = true
 				continue
 			}
-			if repaired, ok := d.decodeRecovering(s); ok {
+			repaired, ok, err := d.decodeRecovering(s)
+			if err != nil {
+				return nil, true, err
+			}
+			if ok {
 				buf.Write(repaired)
 			} else {
 				dropped++
@@ -899,13 +903,17 @@ func (d *doc) pageContents(pd types.Dict) (content []byte, recovered bool, err e
 //
 // ok is false when some layer cannot be decoded even after a repair, and its
 // element is then DROPPED rather than failing the page -- see pageContents.
-func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool) {
-	max := min(d.lim.StreamBytes(), d.lim.PageStreamBytes()-d.pageBytes)
-	if max <= 0 {
-		return nil, false
-	}
+//
+// What each layer inflates counts toward the page's running total, whether or
+// not it decodes, and err is the *limits.LimitError for a total or a stream past
+// its cap.
+func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool, error) {
 	data := s.Raw
 	for _, f := range s.FilterPipeline {
+		max := min(d.lim.StreamBytes(), d.lim.PageStreamBytes()-d.pageBytes)
+		if max <= 0 {
+			return nil, false, d.overLimit(max)
+		}
 		// One filter, over the bytes the previous one produced. DecodeParms travels
 		// with the filter, so a predictor is applied by pdfcpu on the layer that
 		// declares it.
@@ -916,11 +924,10 @@ func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool) {
 		err := step.DecodeWithLimit(max)
 		if err == nil {
 			data = step.Content
+			if err := d.charge(int64(len(data))); err != nil {
+				return nil, false, err
+			}
 			continue
-		}
-		// Only a flate layer can be repaired; any other filter failing is a drop.
-		if f.Name != filter.Flate {
-			return nil, false
 		}
 		// A DECODE LIMIT is not a damaged checksum, and attempting a repair on one
 		// is both pointless and expensive. pdfcpu refuses output past
@@ -930,20 +937,41 @@ func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool) {
 		// corrupt trailer: attempting the repair took TotalAlloc to 6,145 MiB
 		// against roughly a third of that for a single capped decode.
 		if errors.Is(err, filter.ErrDecodeLimitExceeded) {
-			return nil, false
+			return nil, false, d.overLimit(max)
 		}
-		repaired, ok := repairTrailer(data, max)
-		if !ok {
-			return nil, false
+		// Only a flate layer can be repaired; any other filter failing is a drop.
+		if f.Name != filter.Flate {
+			// pdfcpu returns nothing from a failed decode, so charge the most this
+			// input can expand to.
+			return nil, false, d.charge(min(max, int64(len(data))*maxExpansion(f.Name)))
+		}
+		// repairTrailer's count stands for this layer: the retry inflates the same data.
+		repaired, inflated, ok := repairTrailer(data, max)
+		if err := d.charge(inflated); err != nil || !ok {
+			return nil, false, err
 		}
 		step.Raw = repaired
 		step.Content = nil
 		if err := step.DecodeWithLimit(max); err != nil {
-			return nil, false
+			if errors.Is(err, filter.ErrDecodeLimitExceeded) {
+				return nil, false, d.overLimit(max)
+			}
+			return nil, false, nil
 		}
 		data = step.Content
 	}
-	return data, true
+	return data, true, nil
+}
+
+// maxExpansion bounds the output bytes per input byte of a non-flate filter.
+func maxExpansion(name string) int64 {
+	switch name {
+	case filter.LZW, filter.CCITTFax:
+		return 4096
+	case filter.RunLength:
+		return 64
+	}
+	return 4
 }
 
 // repairTrailer returns zstream with its Adler-32 trailer replaced by the one its
@@ -952,14 +980,15 @@ func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool) {
 // ok is false when the deflate data does not inflate -- that stream is damaged
 // under the trailer and there is nothing here to repair -- or when it is not a
 // zlib stream this can rebuild. limit is the caller's decoded stream limit; ok is
-// also false when the data inflates past what that limit allows.
-func repairTrailer(zstream []byte, limit int64) ([]byte, bool) {
+// also false when the data inflates past what that limit allows. inflated is the
+// number of bytes it inflated, set whether or not ok.
+func repairTrailer(zstream []byte, limit int64) (repaired []byte, inflated int64, ok bool) {
 	// A zlib stream is a 2-byte header, the deflate data, and a 4-byte Adler-32 of
 	// the UNCOMPRESSED bytes (RFC 1950). FDICT, header bit 5, prepends a dictionary
 	// id this does not handle; PDF producers do not set it.
 	const zlibHeader, adlerLen = 2, 4
 	if len(zstream) < zlibHeader+adlerLen || zstream[1]&0x20 != 0 {
-		return nil, false
+		return nil, 0, false
 	}
 
 	// THE TRAILER IS NOT NECESSARILY THE LAST FOUR BYTES, and assuming it was is how
@@ -999,8 +1028,9 @@ func repairTrailer(zstream []byte, limit int64) ([]byte, bool) {
 	// row, so a layer that decodes within limit inflates to at most twice it.
 	sum32 := adler32.New()
 	n := min(limit, math.MaxInt64/2)*2 + 1
-	if _, err := io.CopyN(sum32, flate.NewReader(rest), n); !errors.Is(err, io.EOF) {
-		return nil, false
+	inflated, err := io.CopyN(sum32, flate.NewReader(rest), n)
+	if !errors.Is(err, io.EOF) {
+		return nil, inflated, false
 	}
 	end := len(zstream) - rest.Len() // first byte past the deflate data
 	if rest.Len() < adlerLen {
@@ -1016,7 +1046,7 @@ func repairTrailer(zstream []byte, limit int64) ([]byte, bool) {
 		// with "slice bounds out of range [:83] with capacity 81"; with it, the element
 		// is dropped and a healthy sibling still reads, where v0.13 refused the page.
 		// TestPartialPredictorRowCutTrailerDropsTheElement covers it.
-		return nil, false
+		return nil, inflated, false
 	}
 
 	// Anything past the trailer is not part of the zlib stream and is dropped with
@@ -1029,7 +1059,7 @@ func repairTrailer(zstream []byte, limit int64) ([]byte, bool) {
 	raw[end+1] = byte(sum >> 16)
 	raw[end+2] = byte(sum >> 8)
 	raw[end+3] = byte(sum)
-	return raw, true
+	return raw, inflated, true
 }
 
 // addScope appends a resource scope and returns its handle.

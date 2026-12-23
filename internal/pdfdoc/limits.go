@@ -218,6 +218,24 @@ func (d *doc) decode(sd *types.StreamDict, page bool) error {
 	return err
 }
 
+// overLimit is the refusal for a decode past max, the smaller of the stream cap
+// and what is left of the page's.
+func (d *doc) overLimit(max int64) error {
+	if max < d.lim.StreamBytes() {
+		return &limits.LimitError{Name: "page-stream-bytes", Got: d.pageBytes + max + 1, Max: d.lim.PageStreamBytes()}
+	}
+	return &limits.LimitError{Name: "stream-bytes", Got: max + 1, Max: max}
+}
+
+// charge adds n inflated bytes to the current page's running total.
+func (d *doc) charge(n int64) error {
+	d.pageBytes += n
+	if max := d.lim.PageStreamBytes(); d.pageBytes > max {
+		return &limits.LimitError{Name: "page-stream-bytes", Got: d.pageBytes, Max: max}
+	}
+	return nil
+}
+
 // isLimit reports whether err is a cap or budget refusal, which no repair or
 // per-element drop may swallow.
 func isLimit(err error) bool {
