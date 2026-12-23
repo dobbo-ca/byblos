@@ -45,6 +45,7 @@ import (
 	"fmt"
 	"hash/adler32"
 	"io"
+	"math"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -931,7 +932,7 @@ func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool) {
 		if errors.Is(err, filter.ErrDecodeLimitExceeded) {
 			return nil, false
 		}
-		repaired, ok := repairTrailer(data)
+		repaired, ok := repairTrailer(data, max)
 		if !ok {
 			return nil, false
 		}
@@ -950,8 +951,9 @@ func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool) {
 //
 // ok is false when the deflate data does not inflate -- that stream is damaged
 // under the trailer and there is nothing here to repair -- or when it is not a
-// zlib stream this can rebuild.
-func repairTrailer(zstream []byte) ([]byte, bool) {
+// zlib stream this can rebuild. limit is the caller's decoded stream limit; ok is
+// also false when the data inflates past what that limit allows.
+func repairTrailer(zstream []byte, limit int64) ([]byte, bool) {
 	// A zlib stream is a 2-byte header, the deflate data, and a 4-byte Adler-32 of
 	// the UNCOMPRESSED bytes (RFC 1950). FDICT, header bit 5, prepends a dictionary
 	// id this does not handle; PDF producers do not set it.
@@ -982,8 +984,7 @@ func repairTrailer(zstream []byte) ([]byte, bool) {
 	//
 	// This early return is REDUNDANT and kept for legibility: the caller's Decode
 	// refuses the same streams, because repairing a trailer does not repair the data
-	// under it. Mutating it away changes no test outcome, which is stated here rather
-	// than left for the next reader to find.
+	// under it.
 	//
 	// THE INFLATED BYTES ARE NEVER HELD. Only their Adler-32 is wanted, so they are
 	// streamed through the hash. io.ReadAll here would allocate the whole inflated
@@ -993,8 +994,12 @@ func repairTrailer(zstream []byte) ([]byte, bool) {
 	// Measured before this was streamed: a 2 GiB zlib bomb with a corrupt trailer
 	// took TotalAlloc from main's flat 2,052 MiB to 10,550 MiB, growing with the
 	// bomb rather than being capped.
+	//
+	// The stream limit applies on this path too. A PNG predictor adds one byte per
+	// row, so a layer that decodes within limit inflates to at most twice it.
 	sum32 := adler32.New()
-	if _, err := io.Copy(sum32, flate.NewReader(rest)); err != nil { // nosemgrep: go.lang.security.decompression_bomb.potential-dos-via-decompression-bomb -- streamed into a hash, nothing is held
+	n := min(limit, math.MaxInt64/2)*2 + 1
+	if _, err := io.CopyN(sum32, flate.NewReader(rest), n); !errors.Is(err, io.EOF) {
 		return nil, false
 	}
 	end := len(zstream) - rest.Len() // first byte past the deflate data
