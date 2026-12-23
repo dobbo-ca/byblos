@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-S=~/.byblos-sample
+S=~/work/dobbo-ca/.byblos-sample
 UA="byblos-corpus/1.0 (+https://github.com/dobbo-ca/byblos)"
 for spec in \
   "DTIC_ADA383635/DTIC_ADA383635.pdf" \

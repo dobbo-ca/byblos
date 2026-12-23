@@ -12,7 +12,7 @@ set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$HERE/bench_set.sh"
 TSV="$HERE/ids/bench-v1.tsv"
-SAMPLE="${BYBLOS_SAMPLE:-$HOME/.byblos-sample}/anchors/pdfs"
+SAMPLE="${BYBLOS_SAMPLE:-$HOME/work/dobbo-ca/.byblos-sample}/anchors/pdfs"
 PASS=0
 FAIL=0
 SKIP=0

@@ -7,7 +7,7 @@
 # poppler call in `timeout 10 ... || continue`, which failed on EVERY document
 # and silently produced an empty file that looked like "the corpus has no
 # non-embedded fonts". Do not reintroduce it without checking the binary exists.
-S=~/.byblos-sample
+S=~/work/dobbo-ca/.byblos-sample
 OUT="$1"
 : > "$OUT"
 n=0
