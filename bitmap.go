@@ -8,7 +8,7 @@ import (
 // Bitmap is a 1-bit-per-pixel bilevel image owned by Byblos.
 //
 // Byblos deliberately does not share this type with Cadmus: neither library
-// imports the other (design spec section 3), so each owns its own substrate.
+// imports the other, so each owns its own substrate.
 //
 // A set bit (1) is BLACK ink. That matches JBIG2, where 1 is black, and is the
 // inverse of PDF /DeviceGray, where 1 is white; any conversion across that

@@ -547,7 +547,7 @@ func Walk(ctx context.Context, src []byte, scope int, env Env) (*Scan, error) {
 //
 // lineWidth, fill and stroke are what a path-painting operator needs: how far
 // its ink spreads, and in what colour. Dash patterns, line joins, blend modes
-// and soft masks are a renderer's business (design spec section 2).
+// and soft masks are a renderer's business.
 //
 // clip is the running intersection of every clip path (W/W* n) and Form
 // /BBox in effect, in device space, or nil when nothing has clipped yet. It

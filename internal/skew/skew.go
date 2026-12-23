@@ -11,7 +11,7 @@
 //     crooked. Nothing in byblos can see it. This package can.
 //
 // IT IS A MEASURING INSTRUMENT, NOT A CORRECTION. Nothing here rotates, resamples
-// or writes anything; byblos still never renders (design spec section 2). The
+// or writes anything; byblos still never renders. The
 // estimate is a number a census divides pages by, and byb-16j gates the whole
 // straightening tree on that census.
 //

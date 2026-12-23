@@ -71,7 +71,7 @@ func TestPlacementDegMatchesSkewConvention(t *testing.T) {
 
 		// An independent construction: a paint matrix rotated by the SAME
 		// angle, built directly from cos/sin rather than from a rasterized
-		// pattern -- the matrix form spec section 2 gives for StraightenSpec.
+		// pattern -- the matrix form given for StraightenSpec.
 		rad := want * math.Pi / 180
 		m := [6]float64{math.Cos(rad), math.Sin(rad), -math.Sin(rad), math.Cos(rad), 0, 0}
 		got := placementDeg(m)

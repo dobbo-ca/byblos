@@ -1,5 +1,5 @@
 # Regenerates testdata/img2pdf/ from img2pdf 0.6.3 (the
-# oracle the ingest path must match, spec row 9): the small input
+# oracle the ingest path must match): the small input
 # fixtures and oracle.json, what img2pdf made of each. Manual, never run in CI.
 #   docker run --rm -v "$PWD":/w -w /w python:3.12 sh -c 'pip install img2pdf==0.6.3 pikepdf pillow && python3 testdata/img2pdf/gen.py'
 import hashlib, io, json, re, struct, subprocess, tempfile, os, zlib

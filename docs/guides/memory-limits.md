@@ -1,7 +1,6 @@
 # Memory limits: what byblos bounds, and what it will
 
-This page states the resource-limit contract every dobbo-ca library meets
-(section 9A.1) as it applies to
+This page states the resource-limit contract every dobbo-ca library meets, as it applies to
 byblos, then lists exactly what the code enforces today and what is planned,
 with the phase that lands it. Read the "Today" section before relying on any
 number in the contract sections: the contract describes the target, and the
@@ -273,7 +272,7 @@ so the budget it was built under is the one to size. `MaxPages` caps the pages.
 |---|---|
 | Budget reservations for the other entry points' object tables and decoded streams | each stage that calls byblos (2.1 did `InspectDocument`) |
 | Budget reservations for archival-raster bands | 3.6 |
-| Limit tests of 9A.4 for the other entry points | each stage that calls byblos adds its own (2.1 did `InspectDocument`) |
+| Limit tests for the other entry points | each stage that calls byblos adds its own (2.1 did `InspectDocument`) |
 | Banded `ExtractPageRaster` and ceiling refusal before allocation (the 1<<26 px design point decides banding, not refusal) | 3.5 |
 
 ## Cost of the limiter

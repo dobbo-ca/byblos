@@ -47,7 +47,7 @@ func TestGlyphlessTrueTypeFontProgramIsTheWholeEmbeddedFont(t *testing.T) {
 // content stream that leaves an unbalanced graphics-state stack -- are built
 // with a small hand-rolled writer below, in the same style corpus.go and
 // glyphless_test.go use, rather than added to the shared corpus: they exist
-// only to pin AppendContent's unwinding logic (design spec section 2) and
+// only to pin AppendContent's unwinding logic and
 // nothing else in the suite needs them.
 
 // stampBytes runs StampTextLayer and fails the test on error.
@@ -82,7 +82,7 @@ func writeTempFile(t *testing.T, data []byte, name string) string {
 // returns whatever it wrote to stderr. Several assertions below care only
 // about stderr being empty; the tool's exit code is 0 whether or not it
 // silently substituted a broken font, so stdout/exit code prove nothing (see
-// design spec section 5a's measured sensitivity table).
+// a measured sensitivity table).
 func stderrOf(t *testing.T, name string, args ...string) []byte {
 	t.Helper()
 	cmd := exec.Command(name, args...)
@@ -119,7 +119,7 @@ var bboxWordRE = regexp.MustCompile(`<word xMin="([\d.]+)" yMin="([\d.]+)" xMax=
 // assertWordBBoxRoundTrips runs `pdftotext -bbox` on path, requires exactly
 // the word wantText to appear, converts poppler's top-down box back to PDF
 // default user space (origin lower-left, y up) using pageHeight, and requires
-// every edge within 0.05 pt of want. See design spec section 5d for why 0.05
+// every edge within 0.05 pt of want. 0.05
 // pt is four orders of magnitude of headroom over the measured residual.
 func assertWordBBoxRoundTrips(t *testing.T, path string, want image.Rectangle, wantText string, pageHeight float64) {
 	t.Helper()
@@ -157,7 +157,7 @@ func assertWordBBoxRoundTrips(t *testing.T, path string, want image.Rectangle, w
 // A1 (hermetic: decode the written /FontFile2 back out and compare to
 // internal/glyphless.Font) and A3 (api.Validate clean) both need pdfcpu
 // internals and belong in internal/pdfdoc/text_test.go, per the architecture
-// rule in design spec section 1 -- arch_test.go forbids any package but
+// rule -- arch_test.go forbids any package but
 // internal/pdfdoc from importing pdfcpu, including from a test file. This is
 // the oracle half only: it catches a /FontFile2 poppler cannot recognise as a
 // font at all, which A1 cannot claim by itself.
@@ -236,7 +236,7 @@ func TestStampTextLayerFontIsEmbeddedAccordingToPdffonts(t *testing.T) {
 // --- (b): the stamped text is genuinely invisible ---------------------------
 
 // B1: rendering the stamped document produces byte-identical pixels to the
-// unstamped base. Tolerance is exact, not epsilon -- design spec section 5b's
+// unstamped base. Tolerance is exact, not epsilon -- a
 // probe measured byte-identical rasters across the whole corpus, so an epsilon
 // here would hide a real regression rather than tolerate noise. (That probe's
 // own document count is not restated here: it is a record of a run against the
@@ -260,7 +260,7 @@ func TestStampedTextLeavesTheRasterUnchanged(t *testing.T) {
 }
 
 // B3: every text-showing operator in the stamped content stream executes
-// under Tr==3. This is the test design spec section 5b calls out as the one
+// under Tr==3. This is the test
 // that actually pins the render mode -- oracle-free and version-independent,
 // because it does not depend on whether the embedded font happens to have
 // outlines.
@@ -317,7 +317,7 @@ func TestStampedTextExecutesAtRenderMode3(t *testing.T) {
 // not depend on StampTextLayer emitting operators in caller order -- poppler
 // orders words by position, and it is that placement, not stream order, this
 // test holds accountable. Word gaps are ~6pt at a 12pt box height, well under
-// the ~23pt design spec section 5c measured as enough to make poppler treat
+// the ~23pt measured as enough to make poppler treat
 // two words on the same line as separate columns.
 func TestStampedWordsReadInGeometricOrder(t *testing.T) {
 	requireTool(t, "pdftotext")
@@ -368,7 +368,7 @@ func TestStampedWordBoundsRoundTripThroughBBox(t *testing.T) {
 // must contain the stamped word. This does not repeat the B1 raster-identity
 // check per document; that is exercised once, above, against the same word
 // shape, and running pdftoppm over the whole corpus would not add coverage the
-// design doesn't already claim (section 5e reports its own probe as verified
+// design doesn't already claim (an earlier probe reported this as verified
 // corpus-wide, not asserted per-document here).
 //
 // The word box is (30,30)-(60,42), not a box nearer the top of a Letter page:
@@ -507,8 +507,8 @@ func TestStampTextLayerArrayContents(t *testing.T) {
 
 // F: a content stream that leaves the graphics-state stack at depth 2 (two
 // unmatched `q`s, the second under a translate+scale CTM) must be unwound
-// before the stamped text is placed, or the text lands off-page. Design spec
-// section 2 measured zero <word> elements from pdftotext -bbox on exactly
+// before the stamped text is placed, or the text lands off-page. We
+// measured zero <word> elements from pdftotext -bbox on exactly
 // this shape without the unwind.
 func TestStampTextLayerUnwindsUnbalancedGraphicsState(t *testing.T) {
 	requireTool(t, "pdftotext")

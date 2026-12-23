@@ -13,7 +13,7 @@ import (
 
 // Downsample resamples img from srcDPI to dstDPI with a Catmull-Rom kernel
 // (golang.org/x/image/draw), the x/image scaler that agrees with
-// ghostscript's /Bicubic downsampler (design spec byb-b3 section 1, 4).
+// ghostscript's /Bicubic downsampler (byb-b3).
 //
 // srcDPI <= dstDPI, or a ratio that rounds to identical output dimensions, is
 // a no-op: img is returned unchanged, not resampled. A caller's compression

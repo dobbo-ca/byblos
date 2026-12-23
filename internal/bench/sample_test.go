@@ -84,7 +84,7 @@ func TestSampleLatencyMedianEvenLength(t *testing.T) {
 	}
 }
 
-// TestMetricDeterministicOnlyFalseForLatency pins design spec section 5.3:
+// TestMetricDeterministicOnlyFalseForLatency pins that
 // latency is the one metric that cannot be carried in the committed baseline,
 // because it is the one metric measured with repetition rather than once.
 func TestMetricDeterministicOnlyFalseForLatency(t *testing.T) {

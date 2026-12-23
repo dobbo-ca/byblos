@@ -2,7 +2,7 @@ package bench
 
 import "slices"
 
-// Metric names one of the six axes design spec section 2 scores.
+// Metric names one of the six axes the objective scores.
 type Metric string
 
 const (
@@ -14,7 +14,7 @@ const (
 	MetricReadIOPS  Metric = "read_iops"
 )
 
-// MetricWeights is the objective ladder, verbatim from design spec section 2.
+// MetricWeights is the objective ladder.
 // The values sum to 1.0; TestMetricWeightsSumToOne enforces that.
 var MetricWeights = map[Metric]float64{
 	MetricSize:      0.40,
@@ -26,7 +26,7 @@ var MetricWeights = map[Metric]float64{
 }
 
 // Deterministic reports whether a metric can be carried in the committed
-// baseline. Every metric except latency can (spec section 5.3).
+// baseline. Every metric except latency can.
 func (m Metric) Deterministic() bool { return m != MetricLatency }
 
 // Sample is one capability measured over one document.
@@ -36,7 +36,7 @@ type Sample struct {
 
 	// OutBytes is the length of the artifact the capability produced. It is
 	// zero for inspect and extract-raster, which return a struct rather than an
-	// encoded stream (spec section 3.3), and their size share is therefore zero
+	// encoded stream, and their size share is therefore zero
 	// with no special case needed.
 	OutBytes int64 `json:"out_bytes"`
 
@@ -55,8 +55,7 @@ type Sample struct {
 	DiskCounters bool `json:"disk_counters"`
 
 	// WallNS holds one timing per repetition, empty when this run did not time
-	// this capability. Only the capabilities a diff touches are timed
-	// (spec section 5.3).
+	// this capability. Only the capabilities a diff touches are timed.
 	WallNS []int64 `json:"wall_ns,omitempty"`
 
 	// PeakRSS is recorded for the reader and never scored.

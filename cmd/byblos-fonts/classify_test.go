@@ -6,7 +6,7 @@ import (
 	"github.com/dobbo-ca/byblos/internal/pdfdoc"
 )
 
-// TestClassifyPrecedence pins section 4.1's ordering. The order is not
+// TestClassifyPrecedence pins classify's ordering. The order is not
 // cosmetic: it decides the ambiguous cases, and the published columns depend on
 // it. A symbolic font that ALSO carries /Differences counts as C, not E,
 // because the /Differences test runs first — get that backwards and dc's C
@@ -55,7 +55,7 @@ func TestClassifyPrecedence(t *testing.T) {
 	}
 }
 
-// TestShownExcludesCIDDescendants pins the exclusion section 4.1 states.
+// TestShownExcludesCIDDescendants pins the descendant-CIDFont exclusion.
 // CIDFontType0 and CIDFontType2 are never handed to a decoder directly — their
 // Type0 parent is — so counting them would double every composite font and
 // inflate the published totals.

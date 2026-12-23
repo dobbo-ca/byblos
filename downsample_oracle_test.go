@@ -15,7 +15,7 @@ import (
 
 // This file is the oracle-backed half of byb-b3's Downsample acceptance
 // test: agreement with ghostscript's /Bicubic downsampler on a text-bearing
-// image (design spec section 4).
+// image.
 //
 // -dColorImageDownsampleType=/Bicubic is NOT optional: measured during
 // design, gs's default Subsample path is nearest-neighbour (NearestNeighbor

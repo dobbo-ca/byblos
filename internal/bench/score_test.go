@@ -15,8 +15,8 @@ func scoringBaseline() Baseline {
 	}}, fixtureFingerprint())
 }
 
-// TestScoreIsTheWeightedPercentImprovement pins the arithmetic of design spec
-// section 6. jbig2-generic drops 600 -> 540, a 10% improvement on a capability
+// TestScoreIsTheWeightedPercentImprovement pins the score
+// arithmetic. jbig2-generic drops 600 -> 540, a 10% improvement on a capability
 // holding 0.6 of the size share, with size weighted 0.40:
 //
 //	0.40 x 0.6 x 10 = 2.4
@@ -118,8 +118,8 @@ func TestScoreOfExactlyZeroFails(t *testing.T) {
 	}
 }
 
-// TestRegressionCeilingBoundaryIsExclusive pins the wording of design spec
-// section 6 rule 1, "worse than +10%": a delta of exactly +10% does not breach
+// TestRegressionCeilingBoundaryIsExclusive pins the wording of the
+// ceiling rule, "worse than +10%": a delta of exactly +10% does not breach
 // the ceiling.
 func TestRegressionCeilingBoundaryIsExclusive(t *testing.T) {
 	head := Run{Samples: []Sample{
@@ -134,7 +134,7 @@ func TestRegressionCeilingBoundaryIsExclusive(t *testing.T) {
 }
 
 // TestScoreSkipsAZeroBaseline pins that a capability whose baseline reading is
-// zero -- inspect and extract-raster read zero for size, spec section 3.3 --
+// zero -- inspect and extract-raster read zero for size --
 // is skipped rather than dividing by zero.
 func TestScoreSkipsAZeroBaseline(t *testing.T) {
 	base := BaselineFrom(Run{Samples: []Sample{
@@ -177,7 +177,7 @@ func TestScoreSumsSamplesAcrossDocuments(t *testing.T) {
 	}
 }
 
-// TestOverrideMultipliesContribution pins design spec section 3.2: a target's
+// TestOverrideMultipliesContribution pins that a target's
 // hand multiplier must actually reach the score, not just be validated for
 // having a reason.
 func TestOverrideMultipliesContribution(t *testing.T) {

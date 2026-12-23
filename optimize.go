@@ -14,7 +14,7 @@ import (
 	"github.com/dobbo-ca/byblos/internal/pdfdoc"
 )
 
-// OptimizeOptions controls Optimize's behaviour (design spec section 4).
+// OptimizeOptions controls Optimize's behaviour.
 type OptimizeOptions struct {
 	// Linearize requests a linearized ("fast web view") output.
 	//
@@ -272,7 +272,7 @@ func OptimizeLimits(ctx context.Context, w io.Writer, r io.ReadSeeker, opts Opti
 		return nil
 	}
 
-	// Optimize's acceptance criterion (design spec section 8) holds
+	// Optimize's acceptance criterion holds
 	// literally, by construction: whichever candidate is not larger than the
 	// ORIGINAL input is the one returned, and the input itself is always a
 	// valid fallback because it was already read successfully above. This
@@ -367,7 +367,7 @@ func recompressJPEG(ctx context.Context, in []byte, quality int, lim Limits) ([]
 // recompressOneImage re-encodes the image XObject id at quality and
 // substitutes it via pdfdoc.ReplaceImage, reporting whether it did.
 //
-// Eligibility (design spec byb-b3 section 3): pdfcpu must render it as file
+// Eligibility (byb-b3): pdfcpu must render it as file
 // type "jpg" (DCTDecode, at most three components), its /ColorSpace must be
 // the device name /DeviceGray or /DeviceRGB, and it must carry no /SMask,
 // /Mask, /ImageMask or /Decode -- ReplaceImage refuses the first three

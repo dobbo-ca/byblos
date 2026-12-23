@@ -23,7 +23,7 @@ import (
 // a stub that always errors (see quantize_indexed.go), so nothing here is
 // green yet -- that is the point.
 //
-// Signature (design spec, byb-96p):
+// Signature (byb-96p):
 //
 //	func QuantizeIndexed(img image.Image, colors int) (EncodedImage, error)
 //

@@ -28,8 +28,8 @@ func TestBaselineValidateAcceptsAnExactMatch(t *testing.T) {
 	}
 }
 
-// TestBaselineValidateRejectsEachMismatch walks the four checks of design spec
-// section 5.3 one at a time. Table-driven so a new check cannot be added
+// TestBaselineValidateRejectsEachMismatch walks Validate's four
+// checks one at a time. Table-driven so a new check cannot be added
 // without a case.
 func TestBaselineValidateRejectsEachMismatch(t *testing.T) {
 	for name, mutate := range map[string]func(*Fingerprint){

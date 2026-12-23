@@ -73,7 +73,7 @@ func TestAllMatchesTheDeclaredCount(t *testing.T) {
 }
 
 // The corpus is a fixture. If it is not byte-stable, the committed poppler
-// goldens in Task 12 stop meaning anything.
+// goldens stop meaning anything.
 func TestGenerationIsDeterministic(t *testing.T) {
 	a, b := All(), All()
 	for i := range a {

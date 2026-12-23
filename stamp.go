@@ -3,7 +3,7 @@ package byblos
 // StampTextLayer (byb-b4 part B) writes an invisible OCR-style text layer
 // into a PDF: PDF text rendering mode 3 (invisible), through
 // internal/glyphless's empty-outline font, so a reader can select and search
-// text that paints nothing (design spec section 7).
+// text that paints nothing.
 
 import (
 	"bytes"

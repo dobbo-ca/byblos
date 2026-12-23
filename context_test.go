@@ -708,7 +708,7 @@ func TestCancelledCallWritesNothing(t *testing.T) {
 //
 // A call abandoned because the caller's deadline expired is not a failed
 // extraction. Counting it as one would inflate the divert and unhandled rates
-// that design spec section 2's premise rests on with what are really worker
+// that Byblos's premise rests on with what are really worker
 // timeouts -- and the more pathological the corpus, the more timeouts, so the
 // error would grow exactly where the measurement is load-bearing.
 //

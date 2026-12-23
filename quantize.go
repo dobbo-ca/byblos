@@ -11,7 +11,7 @@ import (
 
 // QuantizePNG reduces img to at most colors distinct colours by median cut
 // (with Lloyd/k-means refinement) and returns a complete, palette-indexed PNG
-// file. See design spec byb-b3 section 1-2 for the accepted rationale.
+// file. See byb-b3 for the accepted rationale.
 //
 // img must be opaque: image.Image.At().RGBA() returns alpha-premultiplied
 // values, and quantizing those directly would be wrong, while an RGBA

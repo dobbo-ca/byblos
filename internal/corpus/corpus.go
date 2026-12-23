@@ -945,7 +945,7 @@ func pageTwoStopsMidStream() []byte {
 // pdfcpu deduplicates byte-identical image XObjects in its optimize pass, so
 // an extraction path that asks pdfcpu "which image objects are on page 2?"
 // gets page 1's object number back and then cannot find it in the page's own
-// resource dictionary. Task 8 resolves the image through the page's resources
+// resource dictionary. Extraction resolves the image through the page's resources
 // instead; this document is the regression guard for that decision, and the
 // duplex-scanner blank-back-page case in its own right.
 func dupRaster() []byte {

@@ -1,6 +1,6 @@
 package byblos
 
-// BuildPDF is the missing half of design spec goal G1: a caller's input is
+// BuildPDF fills the img2pdf gap: a caller's input is
 // sometimes a bare TIFF or a set of page images rather than an existing PDF,
 // and nothing else in this package's API can produce one — Inspect,
 // ExtractPageRaster, StampTextLayer and Optimize all read an existing PDF.

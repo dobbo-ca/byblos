@@ -1,6 +1,6 @@
 package byblos
 
-// Red-first limit tests (design section 9A.4 items 1-6).
+// Red-first limit tests.
 // Every hostile fixture is generated here at test time and never committed.
 
 import (
@@ -113,7 +113,7 @@ func totalAlloc() uint64 {
 	return m.TotalAlloc
 }
 
-// hostile is the corpus 9A.4 items 2 and 4 run: each must be refused with a
+// hostile is the hostile corpus: each must be refused with a
 // *LimitError of the named cap.
 func hostile(t testing.TB) []struct {
 	name, cap string
@@ -155,7 +155,7 @@ func TestRefusesBeforeAllocating(t *testing.T) {
 	}
 }
 
-// TestDefaultsAreSafe is 9A.4 item 4: no SetMemoryLimit call and a zero Limits
+// TestDefaultsAreSafe: no SetMemoryLimit call and a zero Limits
 // refuse the hostile corpus, whatever the budget.
 func TestDefaultsAreSafe(t *testing.T) {
 	prev := SetMemoryLimit(0)
@@ -309,7 +309,7 @@ func TestOwnReservationDoesNotDeadlock(t *testing.T) {
 }
 
 // The decode slot shrinks to what the budget leaves after the object table, so
-// an ordinary document is not refused for room it will not use: a 300 MiB file
+// an ordinary document is not refused for room it will not use: a 300 MiB budget
 // takes 40 000 objects, and a small file fits a budget under the default
 // slot (GOMEMLIMIT=400MiB halves to 200 MiB).
 func TestDecodeSlotFitsTheBudget(t *testing.T) {
@@ -347,7 +347,7 @@ func TestUnderReportedSizeIsReservedForUnderTheBudget(t *testing.T) {
 	}
 }
 
-// TestEstimateCoversAllocation is 9A.4 item 1: the object-table reservation
+// TestEstimateCoversAllocation: the object-table reservation
 // covers what pdfcpu's parse holds and is not more than 1.25x it.
 func TestEstimateCoversAllocation(t *testing.T) {
 	for _, n := range []int{20_000, 100_000} {
@@ -372,7 +372,7 @@ func TestEstimateCoversAllocation(t *testing.T) {
 	}
 }
 
-// TestBudgetHolds is 9A.4 item 3 at the byblos level: the object table is
+// TestBudgetHolds covers the budget at the byblos level: the object table is
 // reserved, a budget it cannot fit in is a permanent error, and a budget held
 // by someone else is the transient one.
 func TestBudgetHolds(t *testing.T) {
@@ -415,7 +415,7 @@ func TestBudgetHolds(t *testing.T) {
 	}
 }
 
-// 9A.4 item 3: several documents decoding at once under one budget never hold
+// Several documents decoding at once under one budget never hold
 // more live heap than it.
 func TestBudgetHoldsPeak(t *testing.T) {
 	pdf := bombPDF(flateStream(repeated(t, 20<<20)), "4 0 R")
@@ -459,7 +459,7 @@ func TestBudgetHoldsPeakOnPaintHeavyContent(t *testing.T) {
 	t.Logf("peak %d MiB", peak>>20)
 }
 
-// TestNoGoroutinesStarted is 9A.4 item 6: byblos starts no goroutines of its
+// TestNoGoroutinesStarted: byblos starts no goroutines of its
 // own, so MaxGoroutines has nothing to bound.
 func TestNoGoroutinesStarted(t *testing.T) {
 	before := runtime.NumGoroutine()

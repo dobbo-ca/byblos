@@ -5,8 +5,8 @@ records **why** it was deferred, so the reasoning is available to whoever picks 
 up rather than being rediscovered.
 
 Anything added here should also add a **capability string**, so that documents
-processed before it existed can be identified via `UpgradeCandidates` (see the
-design spec §6). That is the whole point of capability-based provenance: shipping
+processed before it existed can be identified via `UpgradeCandidates`.
+That is the whole point of capability-based provenance: shipping
 one of these should not require re-processing the archive, only the documents it
 would actually improve.
 
@@ -149,7 +149,7 @@ rasterization, colour spaces, shadings, and transparency groups. Plausibly large
 than the OCR engine.
 
 **Do not start this on principle.** Start it only if the instrumented divert rate
-(design spec §2) shows the case is actually common. If it is rare, diverting to
+shows the case is actually common. If it is rare, diverting to
 `needs_review` is the correct permanent answer, and a renderer would be an
 enormous amount of code serving a handful of documents.
 
@@ -162,7 +162,7 @@ renderer described in *this entry* — the one that would rescue
 gate rather than passing it**: it is driven by a consumer rasterizing every
 born-digital document for a 400px thumbnail, which is a different page population
 and a different job from anything this entry describes. Do not read `byb-0gm` as
-having opened this gate. Design spec §2's amendment settles `byb-0gm` at
+having opened this gate. `byb-0gm` is settled at
 **thumbnail fidelity** — page 1, 400px, recognisable rather than faithful — which
 is what keeps the two apart: the renderer *this entry* describes is the archival
 one, and it stays deferred.
@@ -216,8 +216,8 @@ needs the same scrutiny as lossy compression.
 **Byblos cannot assemble Cadmus's primitives, and this entry used to say it
 could.** Cadmus has the equivalents (morphology, connected components, deskew,
 and a Sauvola binarizer) but they live under `cadmus/internal/imaging/`, which
-Go's `internal/` rule puts out of reach — and design spec §3 forbids the import
-independently. Whatever Byblos builds here, it writes itself. `byb-jj5` is the
+Go's `internal/` rule puts out of reach — and Byblos does not import Cadmus, so each stands
+alone. Whatever Byblos builds here, it writes itself. `byb-jj5` is the
 worked example: it needed a binarizer, Cadmus had one, and Byblos is writing its
 own regardless.
 

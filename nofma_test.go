@@ -14,7 +14,7 @@ import (
 // `go build -gcflags=-S` output and captures the source file and line.
 var fusedOp = regexp.MustCompile(`\((/[^)]*\.go):(\d+)\)\s+F(?:N?M(?:ADD|SUB))[DS]\b`)
 
-// Design spec section 3.3 (No-FMA guard): Go fuses x*y+z on arm64 unless the
+// No-FMA guard: Go fuses x*y+z on arm64 unless the
 // product is explicitly converted, so float code outside cmd/ must round
 // every product, or its arm64 output differs from amd64. The cross-compile
 // runs nothing. Fused ops in pdfcpu are third-party and cannot be rewritten:

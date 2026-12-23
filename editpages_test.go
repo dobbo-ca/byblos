@@ -50,11 +50,11 @@ func buildPages(t *testing.T, pages []PageSource) []byte {
 	return buf.Bytes()
 }
 
-// TestBuildFromPagesCarriesEachPagesProvenanceToItsNewIndex is design spec G4's
-// obligation to G3, and it is the one this API cannot get away with skipping.
+// TestBuildFromPagesCarriesEachPagesProvenanceToItsNewIndex is page editing's
+// obligation to provenance, and it is the one this API cannot get away with skipping.
 // Provenance.Pages is positional with no page identity -- index i describes page
 // i+1 -- so a sequence that omits or reorders pages must move each record with
-// its page. Leaving the slice alone degrades G3 from "identify precisely" to
+// its page. Leaving the slice alone degrades provenance from "identify precisely" to
 // "identify wrongly".
 func TestBuildFromPagesCarriesEachPagesProvenanceToItsNewIndex(t *testing.T) {
 	src := bytes.NewReader(recordedBooklet(t))

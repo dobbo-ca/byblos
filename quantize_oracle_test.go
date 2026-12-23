@@ -20,7 +20,7 @@ import (
 // 5-23x larger AND 1.4-2.1 dB worse on PSNR than --nofs on this corpus, so
 // benchmarking against the default would flatter byblos on both axes at
 // once. --strip and --speed 1 are pinned for cross-platform/version
-// stability (see design spec section 4).
+// stability.
 func runPngquant(t *testing.T, img image.Image, n int) (size int, decoded image.Image) {
 	t.Helper()
 	dir := t.TempDir()
@@ -75,7 +75,7 @@ func pngquantCurve(t *testing.T, orig image.Image) []curvePoint {
 // pngquant and byblos produce different sizes at the same N.
 //
 // This is linear in raw size, not in log(size) as an earlier draft of the
-// design spec assumed. On a concave rate-distortion curve that is the
+// design assumed. On a concave rate-distortion curve that is the
 // LENIENT direction (it underestimates the required PSNR by up to ~0.3 dB
 // across this corpus), which matters here because the real margin on the
 // psnrSlackDB threshold below is not large -- post-byb-20b the worst measured

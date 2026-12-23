@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// corpusDoc is declared in inspect_test.go (Task 9); this file needs no direct
+// corpusDoc is declared in inspect_test.go; this file needs no direct
 // import of internal/corpus.
 
 // These tests mutate package-level counters, so they must not run in parallel

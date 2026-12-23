@@ -56,8 +56,8 @@ const nonPassThroughFixture = "dup-raster"
 // so pdfcpu's rewrite (plus the provenance record's own weight) only grows it.
 const passThroughFixture = "born-digital"
 
-// TestOptimizeNeverLargerThanInput is the acceptance criterion from design
-// spec section 8, literally: over every real (non-malformed) corpus
+// TestOptimizeNeverLargerThanInput is the acceptance criterion,
+// literally: over every real (non-malformed) corpus
 // document, Optimize's output is never larger than its input. This holds by
 // construction once Optimize takes the smaller of the two candidates; an
 // implementation that always returns pdfcpu's rewrite (ignoring the size
@@ -107,8 +107,8 @@ func TestOptimizeOutputValidates(t *testing.T) {
 
 // TestOptimizePassThroughBranch checks the branch taken, and recorded, when
 // pdfcpu's rewrite (plus the provenance record) would be larger than the
-// input: Optimize must hand back the input BYTE-FOR-BYTE VERBATIM (recon
-// section 5 -- any in-band write, including just the branch marker, makes
+// input: Optimize must hand back the input BYTE-FOR-BYTE VERBATIM
+// (any in-band write, including just the branch marker, makes
 // the output larger than the input and breaks the literal "never larger"
 // criterion), and the branch marker must NOT read back as "rewritten". An
 // implementation that always runs pdfcpu's rewrite (dropping the size
@@ -377,7 +377,7 @@ func TestOptimizeFreshRecordClaimsNoCapabilities(t *testing.T) {
 // exported type did not go untested while nothing in this package constructed
 // one. TestEveryNotImplementedNamesAKnownCapability's table lost its only row
 // (RecompressJPEG no longer returns *NotImplemented) and would have passed
-// vacuously forever after; see design spec byb-b3 section 7.
+// vacuously forever after (byb-b3).
 //
 // byb-bjh CLOSED THAT GAP RATHER THAN REOPENING IT. extractPage now constructs
 // a *NotImplemented at two sites -- the jpx divert, and the jbig2 divert when

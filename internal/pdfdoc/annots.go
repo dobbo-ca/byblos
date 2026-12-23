@@ -11,7 +11,7 @@ import (
 //
 // Like ImageInfo, this records declarations rather than content. Whether the
 // annotation's appearance stream actually deposits ink where Rect says it does
-// needs a renderer, and design spec section 2 puts that out of scope; for
+// needs a renderer, which is out of scope; for
 // deciding whether Byblos is dropping something a viewer would show, "it
 // declares a normal appearance and a box" is the whole answer.
 type Annot struct {

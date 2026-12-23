@@ -1,14 +1,14 @@
 // Command byblos-fonts classifies every /Type /Font dict in a corpus by what a
 // code-to-Unicode decoder would have to do with it.
 //
-// It makes the pdftotext scope doc's section 4.1 table reproducible. Those
-// numbers came from a throwaway program that no longer exists, and section 4.1a
-// is what that cost: the dc column was wrong and could not be reconciled,
+// It makes the font-class table reproducible. Those
+// numbers first came from a throwaway program that no longer exists, and that
+// is what it cost: the dc column was wrong and could not be reconciled,
 // because the probe was gone. byb-lez.8 makes it permanent.
 //
-// The pdfcpu mechanics live in internal/pdfdoc, which design spec section 3
-// makes the only package allowed to import pdfcpu. What lives HERE is section
-// 4.1's policy: which class each combination of font facts falls into, and the
+// The pdfcpu mechanics live in internal/pdfdoc, the only
+// package allowed to import pdfcpu. What lives HERE is the
+// policy: which class each combination of font facts falls into, and the
 // precedence that decides the ambiguous cases.
 //
 // WHY govdocs1 VOUCHED FOR A BROKEN dc COLUMN, and why dc is the load-bearing
@@ -17,8 +17,8 @@
 // fixed. The corpus that looked right hid the corpus that was wrong.
 //
 // A file whose fonts could not be read trustworthily is REPORTED, never counted
-// as a file with zero fonts. That silent zero is the whole of section 4.1a's
-// defect 2.
+// as a file with zero fonts. That silent zero is one of the two defects that
+// broke the dc column.
 //
 //	byblos-fonts [-jsonl out.jsonl] [-pdffonts] <dir>
 package main
@@ -36,8 +36,8 @@ import (
 	"github.com/dobbo-ca/byblos/internal/sample"
 )
 
-// The seven classes of section 4.1, in the table's order. The letters are the
-// scope doc's and are quoted in prose all over byb-lez; do not renumber them.
+// The seven font classes, in the table's order. The letters are
+// quoted in prose all over byb-lez; do not renumber them.
 const (
 	classA = "A" // Type0 with /ToUnicode
 	classB = "B" // simple font with /ToUnicode
@@ -112,20 +112,20 @@ func main() {
 // shown reports whether a decoder would ever be handed this font directly.
 //
 // CIDFontType0 and CIDFontType2 descendants are NOT: their Type0 parent is, and
-// counting both would double every composite font. Section 4.1 states this
+// counting both would double every composite font. The published
 // exclusion and the published table depends on it.
 func shown(f pdfdoc.FontFacts) bool {
 	return f.Subtype != "CIDFontType0" && f.Subtype != "CIDFontType2"
 }
 
-// classify implements section 4.1's precedence exactly, and the order is
+// classify implements the class precedence exactly, and the order is
 // load-bearing: a symbolic font that ALSO carries /Differences counts as C, not
 // E, because the /Differences test runs first.
 //
 // The second return is meaningful only for class D, which is two populations. A
 // named encoding is a table lookup; an absent one needs the font program's own
-// built-in encoding, which the scope doc files under "research projects, do not
-// estimate". That split is what moves the Tier-1 headline from 95% to 92%.
+// built-in encoding, which counts as a research project, not something to
+// estimate. That split is what moves the Tier-1 headline from 95% to 92%.
 func classify(f pdfdoc.FontFacts) (class string, dNamed bool) {
 	if f.Subtype == "Type3" {
 		return classG, false
@@ -164,7 +164,7 @@ func scanFile(path, root string, s *summary, enc *json.Encoder, cmp bool) {
 		// read is exactly where poppler's count matters most -- dc's four
 		// /PageLayout files carry 26 fonts between them, and leaving them out
 		// of the denominator reports the gap as +3.01% instead of the +2.50%
-		// section 4.1 states.
+		// classify's table states.
 		if cmp {
 			if n, ok := pdffontsCount(path); ok {
 				row.PdfFonts = n
@@ -304,7 +304,7 @@ func report(s summary, cmp bool) {
 		// Stamp the tool, as testdata/oracle/gen.go does. The gap is a
 		// diagnostic, not an invariant: it compares against a third-party
 		// binary, so its exact value moves with that binary's version. With
-		// poppler 26.06.0 it is +2.50% on dc -- section 4.1's figure exactly --
+		// poppler 26.06.0 it is +2.50% on dc -- the published figure exactly --
 		// and +5.35% on govdocs1 against the 5.39% recorded there, a difference
 		// of 16 font rows in 48,582 (0.03%). Clause (c) pins the DIRECTION.
 		fmt.Printf("%-64s %8s\n", "pdffonts version", pdffontsVersion())

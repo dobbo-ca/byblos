@@ -56,7 +56,7 @@ func gsRecompressPDF(t *testing.T, pdf []byte, qFactor float64) []byte {
 // TestOptimizeRecompressJPEGRateDistortionAgainstGhostscript is byb-b3's
 // acceptance test for the JPEG recompression pass (bead's own words: "Output
 // size and PSNR within bounds of ... ghostscript output on the corpus"),
-// pinned as design spec section 4 settled:
+// pinned as:
 //
 //	psnr_byblos >= interp_gs(size_byblos) - 1.5 dB
 //

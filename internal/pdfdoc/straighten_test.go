@@ -1,7 +1,7 @@
 package pdfdoc
 
-// Step 4 of the straighten design (design
-// sections 2-4): the contract and the rotation.
+// The straighten contract
+// and the rotation.
 
 import (
 	"bytes"
@@ -67,8 +67,7 @@ func wrapMatrix(t *testing.T, d Doc, n int) matrix {
 // explicitly: the CropBox centre must be a fixed point of the matrix
 // WrapContent is given, and -- since the corpus scan fixture's centre is not
 // the origin -- the translation terms must be nonzero. Rotating about the
-// origin was measured to push the raster off the page edge (design spec
-// section 3).
+// origin was measured to push the raster off the page edge.
 func TestStraightenRotatesAboutThePageCentre(t *testing.T) {
 	d, _ := build(t, []PageSource{
 		{Source: bytes.NewReader(corpusDoc(t, "scan")), Page: 1, Straighten: &StraightenSpec{Deg: 90}},
@@ -90,7 +89,7 @@ func TestStraightenRotatesAboutThePageCentre(t *testing.T) {
 
 // TestStraightenComposesWithRotate pins that /Rotate and the straighten
 // angle are independent: /Rotate passes through unchanged (it is a display
-// attribute the viewer applies after the content, design spec section 3),
+// attribute the viewer applies after the content),
 // and the content matrix rotates by exactly the angle asked for regardless
 // of what /Rotate says.
 func TestStraightenComposesWithRotate(t *testing.T) {
@@ -112,7 +111,7 @@ func TestStraightenComposesWithRotate(t *testing.T) {
 
 // TestStraightenValidates pins that api.Validate accepts the straightened
 // output (build already runs it) and that the page box is untouched, per
-// design spec section 4: "the page box does not change".
+// the contract's rule that "the page box does not change".
 func TestStraightenValidates(t *testing.T) {
 	d, _ := build(t, []PageSource{
 		{Source: bytes.NewReader(corpusDoc(t, "scan")), Page: 1, Straighten: &StraightenSpec{Deg: 7}},
@@ -222,7 +221,7 @@ func TestStraightenDoesNotShareAWrappedContentsArrayAcrossOutputPages(t *testing
 }
 
 // TestStraightenIsIdempotentWhenContentEndsWithoutTrailingWhitespace pins the
-// enforced-absolute redelivery promise (design spec section 2: "Re-running
+// enforced-absolute redelivery promise ("Re-running
 // Deg = 3.2 against an export already carrying Straightened{Deg: 3.2}
 // applies 0.0 and changes nothing") against a page whose last content token
 // is NOT followed by whitespace -- the common real-world shape ("...Do Q"
@@ -315,8 +314,8 @@ func TestStraightenAppliesToTheRequestedPageNotOnlyPage1(t *testing.T) {
 	}
 }
 
-// TestStraightenRotatesAboutTheCropBoxNotTheMediaBox pins design spec section
-// 3's explicit choice of centre against a page whose CropBox and MediaBox
+// TestStraightenRotatesAboutTheCropBoxNotTheMediaBox pins the
+// explicit choice of centre against a page whose CropBox and MediaBox
 // actually differ. Every other straighten fixture in this package (including
 // blankPageDoc) sets the two boxes equal, so they cannot tell CropBox-centred
 // rotation apart from MediaBox-centred rotation; this one can.
@@ -336,8 +335,8 @@ func TestStraightenRotatesAboutTheCropBoxNotTheMediaBox(t *testing.T) {
 	}
 }
 
-// TestStraightenBoundsUnderARotatedCTM is the clip trap named in the design
-// spec's tests section: a page with an existing W/W* clip now has a rotated
+// TestStraightenBoundsUnderARotatedCTM is the clip trap:
+// a page with an existing W/W* clip now has a rotated
 // parent CTM, and content.Walk's Bounds must follow the rotation into the
 // clip rather than reporting the clip's literal, un-rotated coordinates.
 //

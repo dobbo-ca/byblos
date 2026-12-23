@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  # This job is the proof of design-spec section 8: the suite must be GREEN
+  # This job is the proof that the suite must be GREEN
   # with NO PDF oracle installed, because every oracle-backed test is gated
   # on exec.LookPath and SKIPS -- rather than fails -- when its tool is
   # missing. Pinned to ubuntu-24.04 (not ubuntu-latest) so that guarantee does

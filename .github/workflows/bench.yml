@@ -141,7 +141,7 @@ jobs:
             exit 1
           fi
 
-      # Section 5.3: the stored numbers are only usable when what they depend on
+      # The stored numbers are only usable when what they depend on
       # is unchanged. Commit is deliberately NOT compared -- head differs from
       # the baseline commit by definition -- and Runner is recorded for the
       # reader rather than checked, because no absolute duration is stored.
@@ -239,7 +239,7 @@ jobs:
 
       # Measure the base for the touched capabilities on the same runner as
       # head. This makes latency scoreable: the baseline cannot carry absolute
-      # durations (design spec 5.3), but a fresh base run measured here can be
+      # durations, but a fresh base run measured here can be
       # compared to head on the same machine. Implemented by byb-99d.
       - name: check out the base commit
         run: git checkout "$(jq -r '.fingerprint.commit' internal/bench/baseline.json)"

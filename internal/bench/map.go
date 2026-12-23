@@ -15,7 +15,7 @@ const PrepareSuffix = ":prepare"
 // Target names the benchmark that measures one capability's cost.
 //
 // Weights are NOT stored here. A capability's weight is its measured share of
-// the objective (spec section 5.2), so storing one would be storing a stale
+// the objective, so storing one would be storing a stale
 // copy of something the harness recomputes. What is stored is which slice of
 // the bench set exercises the capability, and an optional hand multiplier that
 // must state its reason.

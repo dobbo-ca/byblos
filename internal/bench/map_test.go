@@ -7,8 +7,8 @@ import (
 	"github.com/dobbo-ca/byblos/internal/bench"
 )
 
-// TestEveryCapabilityHasATarget is the enrolment gate of design spec section
-// 3.1. It is deliberately the same shape as TestEveryCapabilityHasARule in
+// TestEveryCapabilityHasATarget is the enrolment gate of the bench
+// map. It is deliberately the same shape as TestEveryCapabilityHasARule in
 // upgrade_test.go: a capability appended to buildCapabilities without a
 // benchmark target must redden the suite rather than be silently unmeasured.
 func TestEveryCapabilityHasATarget(t *testing.T) {
@@ -34,7 +34,7 @@ func TestEveryTargetNamesAKnownCapability(t *testing.T) {
 	}
 }
 
-// TestOverrideRequiresReason pins design spec section 3.2: a hand multiplier is
+// TestOverrideRequiresReason pins that a hand multiplier is
 // permitted, an unexplained one is not.
 func TestOverrideRequiresReason(t *testing.T) {
 	for _, tg := range bench.Targets {

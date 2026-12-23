@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// RegressionCeiling is rule 1 of design spec section 6: any capability-and-
+// RegressionCeiling is the first scoring rule: any capability-and-
 // metric pair worse than this percentage fails the candidate whatever the
 // weighted sum says.
 const RegressionCeiling = 10.0
@@ -283,7 +283,7 @@ func (r Result) Markdown() string {
 		for _, u := range r.UnscoredPairs {
 			switch u.Reason {
 			case "no_baseline_value":
-				fmt.Fprintf(&b, "> - `%s` %s: baseline has no absolute duration (spec 5.3), use `-base-run`\n",
+				fmt.Fprintf(&b, "> - `%s` %s: baseline has no absolute duration, use `-base-run`\n",
 					u.Capability, u.Metric)
 			case "no_baseline_spread":
 				fmt.Fprintf(&b, "> - `%s` %s: baseline has no run-to-run spread, cannot bound jitter\n",

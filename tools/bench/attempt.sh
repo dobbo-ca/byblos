@@ -94,7 +94,7 @@ case "$CMD" in
       *[!a-z0-9-]*) die "capability '$CAPABILITY' is not a name: use lower-case letters, digits and hyphens" ;;
     esac
     if [ -n "$OUTCOME" ]; then
-      # Section 9.3: the verdict is the workflow's. An agent cannot record its
+      # The verdict is the workflow's. An agent cannot record its
       # own failure as a success, so the only outcome it may write is the
       # empty day it alone knows about.
       [ "$OUTCOME" = no-candidate ] ||

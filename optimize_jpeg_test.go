@@ -10,7 +10,7 @@ import (
 )
 
 // This file is the RED stage of byb-b3's JPEG recompression pass. It pins the
-// behaviour design spec section 3 settled: OptimizeOptions.RecompressJPEG no
+// settled behaviour: OptimizeOptions.RecompressJPEG no
 // longer returns *NotImplemented, the refusal at optimize.go's Optimize is
 // gone, and recompression only touches eligible DCTDecode images.
 //
@@ -20,8 +20,7 @@ import (
 // as a live contradiction: while it still exists, no build can satisfy both
 // it and TestOptimizeRecompressJPEGNoLongerRefused below. That is what makes
 // this RED rather than merely "new and failing" -- the old test has to be
-// removed as part of turning this suite green, exactly as design spec
-// section 7's file:line change list requires.
+// removed as part of turning this suite green.
 
 // TestOptimizeRecompressJPEGNoLongerRefused is the direct negation of the
 // removed byb-b5 refusal: RecompressJPEG:true must no longer produce a
@@ -142,7 +141,7 @@ func TestOptimizeRecompressJPEGSkipsSMask(t *testing.T) {
 
 // TestOptimizeRecompressJPEGQualityValidation checks JPEGQuality's 1..100
 // range is enforced BEFORE any work, and that 0 is an error rather than a
-// default -- design spec section 3's settled precedent (build.go's DPI).
+// default -- the same precedent as build.go's DPI.
 func TestOptimizeRecompressJPEGQualityValidation(t *testing.T) {
 	in := corpus.ScanJPEG()
 	for _, q := range []int{0, -1, 101, 1000} {

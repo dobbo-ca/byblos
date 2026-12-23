@@ -1,8 +1,8 @@
 // Package pdfdoc is the only package in Byblos that imports pdfcpu.
 //
 // Everything above it speaks in the types declared here, so replacing the
-// underlying PDF library is a change to this package alone (design spec
-// section 3). arch_test.go in the repository root enforces that.
+// underlying PDF library is a change to this package alone.
+// arch_test.go in the repository root enforces that.
 //
 // pdfcpu API notes, verified against v0.15.0:
 //

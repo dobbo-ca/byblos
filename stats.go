@@ -6,7 +6,7 @@ import "sync"
 // since process start, or since the last ResetExtractStats.
 //
 // The design of Byblos rests on the premise that a page which is not a single
-// raster is rare (design spec section 2). These counters are how
+// raster is rare. These counters are how
 // that premise is checked against reality rather than assumed. Export
 // UnhandledRate from your application; if it is not small, the premise is wrong
 // and the design needs revisiting.

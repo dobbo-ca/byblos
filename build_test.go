@@ -1,7 +1,7 @@
 package byblos
 
-// Tests for BuildPDF (byb-c3o): constructing a PDF from images, the missing
-// half of design spec G1 (img2pdf).
+// Tests for BuildPDF (byb-c3o): constructing a PDF from images, the img2pdf
+// replacement.
 // The tests record the accepted API shape, placement math and the reasoning behind
 // each of them.
 //
