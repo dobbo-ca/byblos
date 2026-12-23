@@ -12,7 +12,7 @@ package byblos
 // # Why the q/Q counter is copied here instead of called
 //
 // contentDepth and contentQDepth (internal/pdfdoc/text.go) are unexported, on
-// purpose -- the spec: "contentDepth stays unexported -- it is this package's
+// purpose: "contentDepth stays unexported -- it is this package's
 // own guard, not a question a caller asks." pdfdoc cannot be extended with a
 // test-only export for this probe without moving that decision, and this
 // probe cannot live inside package pdfdoc itself: internal/sample already

@@ -211,7 +211,7 @@ func BuildFromPagesLimits(ctx context.Context, w io.Writer, pages []PageSource, 
 }
 
 // buildRecord assembles the exported document's provenance from its sources',
-// and the per-page straighten INCREMENT the enforced-absolute rule requires
+// and the per-page straighten INCREMENT the enforced-absolute rule requires:
 // deltas[i] is p.Straighten.Deg minus whatever page
 // i's source provenance already recorded as Straightened.Deg, defaulting to
 // zero for a source with no readable record -- the only safe default, being

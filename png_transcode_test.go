@@ -2,7 +2,7 @@ package byblos
 
 // Stage 2.2: the PNG transcode (alpha and tRNS to /SMask, Adam7, 16-bit) and
 // the streaming page writer. The oracle for pixels is the standard library's
-// image/png decode of the same bytes, as the spec asks (row 9).
+// image/png decode of the same bytes.
 
 import (
 	"bytes"

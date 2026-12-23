@@ -81,8 +81,7 @@ func writeTempFile(t *testing.T, data []byte, name string) string {
 // stderrOf runs name with args, fails the test if it exits non-zero, and
 // returns whatever it wrote to stderr. Several assertions below care only
 // about stderr being empty; the tool's exit code is 0 whether or not it
-// silently substituted a broken font, so stdout/exit code prove nothing (see
-// a measured sensitivity table).
+// silently substituted a broken font, so stdout/exit code prove nothing.
 func stderrOf(t *testing.T, name string, args ...string) []byte {
 	t.Helper()
 	cmd := exec.Command(name, args...)

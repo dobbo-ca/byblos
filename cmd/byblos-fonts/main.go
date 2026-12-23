@@ -112,8 +112,8 @@ func main() {
 // shown reports whether a decoder would ever be handed this font directly.
 //
 // CIDFontType0 and CIDFontType2 descendants are NOT: their Type0 parent is, and
-// counting both would double every composite font. The published
-// exclusion and the published table depends on it.
+// counting both would double every composite font. This
+// exclusion is deliberate, and the published table depends on it.
 func shown(f pdfdoc.FontFacts) bool {
 	return f.Subtype != "CIDFontType0" && f.Subtype != "CIDFontType2"
 }
@@ -163,8 +163,8 @@ func scanFile(path, root string, s *summary, enc *json.Encoder, cmp bool) {
 		// pdffonts still runs here, and it must. A file the census could not
 		// read is exactly where poppler's count matters most -- dc's four
 		// /PageLayout files carry 26 fonts between them, and leaving them out
-		// of the denominator reports the gap as +3.01% instead of the +2.50%
-		// classify's table states.
+		// of the denominator reports the gap as +3.01% instead of the published
+		// +2.50%.
 		if cmp {
 			if n, ok := pdffontsCount(path); ok {
 				row.PdfFonts = n

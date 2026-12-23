@@ -201,7 +201,7 @@ func ValidatePages(pages []PageSource) error {
 			// pdfcpu writes and api.Validate then refuses -- the same shape of
 			// failure as /Rotate 45, caught here at the call rather than at
 			// the next reader. An angle outside (-180, 180] is NOT refused:
-			// the arithmetic takes it modulo 360 by construction).
+			// the arithmetic takes it modulo 360 by construction.
 			if math.IsNaN(p.Straighten.Deg) || math.IsInf(p.Straighten.Deg, 0) {
 				return fmt.Errorf("byblos/pdfdoc: build from pages: page %d straighten angle %v "+
 					"is not finite", i+1, p.Straighten.Deg)

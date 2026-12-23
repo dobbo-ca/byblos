@@ -191,7 +191,7 @@ jobs:
           qpdf --version
       - run: go test ./... -v
 
-  # Spec 3.4: native linux/arm64 on every PR (free hosted runner on public repos),
+  # Native linux/arm64 on every PR (free hosted runner on public repos),
   # a required status. No purego run: the repo has no purego build tag. No kernel
   # bench: it has no Kernel benchmarks yet.
   arm64:
