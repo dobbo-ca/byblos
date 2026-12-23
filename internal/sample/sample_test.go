@@ -238,7 +238,7 @@ func TestWalkReportsIndexInLexicalOrder(t *testing.T) {
 // it can only run where the sample is, so everything else in this package is
 // written to have kill power without it.
 //
-//	BYBLOS_SAMPLE=~/work/dobbo-ca/.byblos-sample go test ./internal/sample/
+//	BYBLOS_SAMPLE=~/.byblos-sample go test ./internal/sample/
 func TestPinnedSamplePopulation(t *testing.T) {
 	root := os.Getenv("BYBLOS_SAMPLE")
 	if root == "" {

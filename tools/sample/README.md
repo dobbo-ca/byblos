@@ -5,12 +5,12 @@ archive sample of 72,892 pages. That sample lived in a temporary directory and i
 gone; byb-b1.9 exists because of it. The scripts here are the half that should
 have survived.
 
-**Data lives outside this repo, at `~/work/dobbo-ca/.byblos-sample/`.** It is
+**Data lives outside this repo, at `~/.byblos-sample/`.** It is
 several gigabytes and is not git's problem. What git carries is this directory:
 the fetch scripts and, under `ids/`, the identifiers actually drawn. Those are
 enough to rebuild the same sample; the PDFs are not.
 
-    ~/work/dobbo-ca/.byblos-sample/
+    ~/.byblos-sample/
       anchors/pdfs/     the named files the beads quote — fetch these first
       govdocs1/pdfs/
       ia/pdfs/
@@ -28,7 +28,7 @@ anchor's hash is right, the fetch path, the manifest and the extract path are
 all working before the multi-gigabyte legs commit.
 
 ```sh
-S=~/work/dobbo-ca/.byblos-sample
+S=~/.byblos-sample
 B=https://digitalcorpora.s3.amazonaws.com/corpora/files/govdocs1/zipfiles
 
 # archive.org anchors, by name

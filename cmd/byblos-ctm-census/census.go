@@ -36,7 +36,7 @@ import (
 	"github.com/dobbo-ca/byblos/internal/pdfdoc"
 )
 
-// --- byb-06n's own arithmetic, fixed by the task spec ---
+// --- byb-06n's own arithmetic ---
 
 // skewDegrees is extract.go's skewDegrees, verbatim.
 func skewDegrees(m [6]float64) float64 {

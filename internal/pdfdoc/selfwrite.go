@@ -29,8 +29,8 @@ package pdfdoc
 // access to every body before deciding where the first one goes. It is not
 // fine here: measured writing to an *os.File, a 133 MiB / 211-page document
 // held pdfcpu's own writer to 188.9 MiB resident and a serializeAll-based
-// self-writer to 804.1 MiB (4.26x) -- worse than the write-twice design this
-// bead's own spec rejected on memory grounds. This writer instead serialises
+// self-writer to 804.1 MiB (4.26x) -- worse than the write-twice design, which was
+// rejected on memory grounds. This writer instead serialises
 // and emits ONE OBJECT AT A TIME through a bufio.Writer, recording its
 // offset as it goes, so the resident cost is the source graph plus one
 // object body rather than the whole output a second time over.

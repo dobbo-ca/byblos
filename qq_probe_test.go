@@ -5,15 +5,15 @@ package byblos
 // pdfdoc.WrapContent (internal/pdfdoc/text.go:399-449) before straightening
 // writes a single byte.
 //
-// This refusal was recorded as open: "This refusal is unpriced.
+// An earlier note recorded WrapContent's refusal as open: "This refusal is unpriced.
 // Nothing in the repository can currently detect an unbalanced content stream,
 // and nobody has counted them." This probe is that count.
 //
 // # Why the q/Q counter is copied here instead of called
 //
 // contentDepth and contentQDepth (internal/pdfdoc/text.go) are unexported, on
-// purpose: "contentDepth stays unexported -- it is this package's
-// own guard, not a question a caller asks." pdfdoc cannot be extended with a
+// purpose: contentDepth is this package's
+// own guard, not a question a caller asks. pdfdoc cannot be extended with a
 // test-only export for this probe without moving that decision, and this
 // probe cannot live inside package pdfdoc itself: internal/sample already
 // imports internal/pdfdoc to open documents, so the reverse import would

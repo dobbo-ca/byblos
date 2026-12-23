@@ -30,7 +30,7 @@ OUT="${1:-}"
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TSV="$HERE/ids/bench-v1.tsv"
-SAMPLE="${BYBLOS_SAMPLE:-$HOME/work/dobbo-ca/.byblos-sample}/anchors/pdfs"
+SAMPLE="${BYBLOS_SAMPLE:-$HOME/.byblos-sample}/anchors/pdfs"
 STAMP=202601010000.00
 
 STAGE="$(mktemp -d)"

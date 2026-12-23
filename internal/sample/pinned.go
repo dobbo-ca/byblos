@@ -17,7 +17,7 @@ package sample
 // unopenable document; "sample documents" is Documents and does not. They differ
 // by one and the difference is the point.
 //
-// MEASURED at 5375a34 over ~/work/dobbo-ca/.byblos-sample, whose contents are
+// MEASURED at 5375a34 over ~/.byblos-sample, whose contents are
 // described in tools/sample/README.md. The split, which is not pinned because no
 // prose in the tree quotes it, and which is recorded here because it is the
 // evidence that reconciled byb-wj2:

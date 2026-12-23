@@ -386,7 +386,7 @@ func TestSkewCensus(t *testing.T) {
 // The file is in the pinned sample as anchors/pdfs/005393.pdf -- it is an ANCHOR
 // precisely because it was characterised by hand.
 //
-//	BYBLOS_SKEW_ANCHOR=~/work/dobbo-ca/.byblos-sample/anchors/pdfs/005393.pdf \
+//	BYBLOS_SKEW_ANCHOR=~/.byblos-sample/anchors/pdfs/005393.pdf \
 //	  go test -run TestSkewInstrumentAgainstMeasuredDeskew -v -count=1 .
 func TestSkewInstrumentAgainstMeasuredDeskew(t *testing.T) {
 	path := os.Getenv("BYBLOS_SKEW_ANCHOR")
