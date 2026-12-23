@@ -658,15 +658,15 @@ func inflateText(b []byte, text *textBudget, keep bool) ([]byte, error) {
 	if err != nil {
 		return nil, nil
 	}
-	lr := io.LimitReader(zr, min(1<<20, text.max-text.used)+1)
+	limit := min(1<<20, text.max-text.used) + 1
 	var out []byte
 	n := 0
 	if keep {
-		out, err = io.ReadAll(lr)
+		out, err = io.ReadAll(io.LimitReader(zr, limit))
 		n = len(out)
 	} else {
 		var n64 int64
-		n64, err = io.Copy(io.Discard, lr) // nosemgrep: go.lang.security.decompression_bomb.potential-dos-via-decompression-bomb -- reader is bounded by io.LimitReader
+		n64, err = io.CopyN(io.Discard, zr, limit)
 		n = int(n64)
 	}
 	if n > 1<<20 {
