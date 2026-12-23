@@ -87,7 +87,7 @@ func TestBuildPDFCarries16BitFlate(t *testing.T) {
 			if d := imageDictString(t, out, "FlateDecode"); !strings.Contains(d, "/BitsPerComponent 16") {
 				t.Errorf("image dictionary lacks /BitsPerComponent 16: %s", d)
 			}
-			// The reader the stage was blocked on (spec: it panicked on a
+			// The reader the stage was blocked on (it panicked on a
 			// 16-bpc DeviceGray image) reads it back.
 			pr, err := ExtractPageRaster(bytes.NewReader(out), 1)
 			if err != nil {

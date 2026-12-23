@@ -215,7 +215,7 @@ func TestStraightenTreatsUnreadableProvenanceAsUnstraightened(t *testing.T) {
 // because the value is written into the file verbatim and pdfcpu then rejects
 // what it wrote.
 //
-// It is pinned rather than left to arithmetic because the spec makes it a
+// It is pinned rather than left to arithmetic because it is a
 // stated behaviour, and a later "tidy" that normalized or refused the angle
 // would change a documented contract while every other test stayed green.
 func TestStraightenAcceptsAnAngleOutsideOneTurn(t *testing.T) {
