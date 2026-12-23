@@ -30,7 +30,7 @@ package pdfdoc
 //
 //   - /ID keeps the input's first element when the input carried an /ID (ISO
 //     32000-1 14.4 makes it the document's permanent identity) and derives
-//     the second from an md5 of the emitted body -- still a fingerprint of
+//     the second from a sha256 of the emitted body -- still a fingerprint of
 //     the file, but a deterministic one.
 //
 // Determinism is the DEFAULT, not an option: nondeterminism here is never a
@@ -48,7 +48,7 @@ import (
 	"bytes"
 	"compress/zlib"
 	"context"
-	"crypto/md5"
+	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
 	"io"
@@ -277,11 +277,11 @@ func deterministicBytes(ctx *model.Context) ([]byte, bool) {
 		return nil, false // the xref stream's offset field below is 4 bytes
 	}
 
-	// /ID: a deterministic fingerprint. Element two is the md5 of everything
-	// emitted so far; element one is the input's own first element when it
+	// /ID: a deterministic fingerprint. Element two is the sha256 of everything
+	// emitted so far, cut to 16 bytes; element one is the input's own first element when it
 	// carried an /ID (unchanged identity), else the same digest.
-	sum := md5.Sum(buf.Bytes()) // nosemgrep: go.lang.security.audit.crypto.use_of_weak_crypto.use-of-md5 -- PDF /ID fingerprint, not used for security
-	fresh := strings.ToUpper(hex.EncodeToString(sum[:]))
+	sum := sha256.Sum256(buf.Bytes())
+	fresh := strings.ToUpper(hex.EncodeToString(sum[:16]))
 	el0 := fresh
 	if xt.ID != nil {
 		if b := trailerID(xt)[0]; b != nil {

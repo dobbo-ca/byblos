@@ -56,16 +56,16 @@ type Oracle struct {
 	Documents map[string]DocOracle `json:"documents"`
 }
 
-func run(name string, args ...string) (string, error) {
-	out, err := exec.Command(name, args...).Output() // nosemgrep: go.lang.security.audit.dangerous-exec-command.dangerous-exec-command -- manual generator, fixed tool names
+func run(cmd *exec.Cmd) (string, error) {
+	out, err := cmd.Output()
 	return string(out), err
 }
 
 // version reads a poppler tool's banner. It uses CombinedOutput because every
 // poppler tool prints -v to STDERR; Output() would return an empty string and
 // the golden would silently record "".
-func version(name string) string {
-	out, _ := exec.Command(name, "-v").CombinedOutput() // nosemgrep: go.lang.security.audit.dangerous-exec-command.dangerous-exec-command -- manual generator, fixed tool names
+func version(cmd *exec.Cmd) string {
+	out, _ := cmd.CombinedOutput()
 	return strings.TrimSpace(strings.SplitN(string(out), "\n", 2)[0])
 }
 
@@ -92,7 +92,7 @@ func pixelHash(im image.Image) string {
 
 func main() {
 	o := Oracle{
-		Tools:     strings.Join([]string{version("pdfinfo"), version("pdfimages"), version("pdftotext")}, "; "),
+		Tools:     strings.Join([]string{version(exec.Command("pdfinfo", "-v")), version(exec.Command("pdfimages", "-v")), version(exec.Command("pdftotext", "-v"))}, "; "),
 		Documents: map[string]DocOracle{},
 	}
 	tmp, err := os.MkdirTemp("", "byblos-oracle")
@@ -106,7 +106,7 @@ func main() {
 		path := filepath.Join("testdata", "corpus", d.Name+".pdf")
 		doc := DocOracle{}
 
-		info, err := run("pdfinfo", path)
+		info, err := run(exec.Command("pdfinfo", path))
 		if err != nil {
 			doc.Error = "pdfinfo failed"
 			o.Documents[d.Name] = doc
@@ -131,7 +131,7 @@ func main() {
 			}
 		}
 
-		list, err := run("pdfimages", "-list", path)
+		list, err := run(exec.Command("pdfimages", "-list", path))
 		if err == nil {
 			lines := strings.Split(strings.TrimRight(list, "\n"), "\n")
 			if len(lines) > 2 {
@@ -175,7 +175,7 @@ func main() {
 		for page := 1; page <= doc.Pages; page++ {
 			prefix := filepath.Join(tmp, fmt.Sprintf("%s-%d", d.Name, page))
 			n := strconv.Itoa(page)
-			if _, err := run("pdfimages", "-png", "-f", n, "-l", n, path, prefix); err != nil {
+			if _, err := run(exec.Command("pdfimages", "-png", "-f", n, "-l", n, path, prefix)); err != nil {
 				continue
 			}
 			pngs, err := filepath.Glob(prefix + "-*.png")
@@ -198,7 +198,7 @@ func main() {
 			})
 		}
 
-		if text, err := run("pdftotext", path, "-"); err == nil {
+		if text, err := run(exec.Command("pdftotext", path, "-")); err == nil {
 			doc.HasText = strings.TrimSpace(text) != ""
 		}
 		o.Documents[d.Name] = doc
