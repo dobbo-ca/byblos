@@ -1,7 +1,5 @@
 // Package bench measures what each shipped byblos capability costs, so that a
 // change can be scored against a committed baseline rather than argued about.
-//
-// See docs/superpowers/specs/2026-08-11-bench-map-design.md.
 package bench
 
 // PrepareSuffix names the sample that measures a capability's Case.Prepare

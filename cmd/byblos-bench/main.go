@@ -1,8 +1,7 @@
 // Command byblos-bench measures what each shipped byblos capability costs and
 // scores one measurement against another.
 //
-// It is test tooling, not part of the library. See
-// docs/superpowers/specs/2026-08-11-bench-map-design.md.
+// It is test tooling, not part of the library.
 package main
 
 import (

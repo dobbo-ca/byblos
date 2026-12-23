@@ -441,8 +441,8 @@ func TestBuildFromPagesImportsFromASecondSource(t *testing.T) {
 }
 
 // TestBuildFromPagesAppliesAbsoluteRotation pins that Rotate REPLACES the source
-// page's own value and is never added to it. Kleio redelivers a job at least
-// once (ocr.go:55-60), so an additive rotation would turn a retry into a defect
+// page's own value and is never added to it. A job queue redelivers a job at least
+// once, so an additive rotation would turn a retry into a defect
 // that compounds on each delivery.
 func TestBuildFromPagesAppliesAbsoluteRotation(t *testing.T) {
 	rotated, ok := corpus.ByName("scan-rotated") // one page, declaring /Rotate 90

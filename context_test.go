@@ -7,7 +7,7 @@ package byblos
 // function that checks ctx once on entry and then runs to completion passes
 // every "does it return context.Canceled" test ever written while giving a
 // caller no guarantee at all -- which is the failure byb-xyn exists to prevent,
-// because kleio's worker relies on that guarantee to avoid an SQS
+// because a queue worker relies on that guarantee to avoid a
 // visibility-timeout redelivery loop. So the tests below measure latency
 // by observing where a call's context boundaries actually fall, rather than by
 // cancelling at a guessed moment and timing the return -- see observeCtx for
@@ -256,7 +256,7 @@ func TestContextVariantsRefuseAnAlreadyCancelledContext(t *testing.T) {
 }
 
 // TestContextVariantsAgreeWithTheirShippedTwins is the ADD NEVER CHANGE half.
-// byblos is tagged and kleio pins it, so the shipped names must keep behaving
+// byblos is tagged and consumers pin it, so the shipped names must keep behaving
 // exactly as they did, and the variant under context.Background() must be the
 // same call.
 func TestContextVariantsAgreeWithTheirShippedTwins(t *testing.T) {
@@ -466,7 +466,7 @@ func TestInterruptibleCallsStopAtTheirNextCheck(t *testing.T) {
 }
 
 // TestInterruptibleSetIsTheMeasuredOne states, in one place, which primitives
-// byblos can actually stop mid-call. It is the table kleio needs: for the five
+// byblos can actually stop mid-call. It is the table a caller needs: for the five
 // interruptible ones a deadline is enforceable to within one page, and for the
 // other four the caller must budget for the whole call because byblos cannot
 // interrupt pdfcpu.
@@ -505,7 +505,7 @@ func TestPerPageBoundarySetIsTheMeasuredOne(t *testing.T) {
 // rather than by anything this context does.
 //
 // Measured here: one hostile page is SECONDS, against roughly a millisecond for
-// 120 ordinary ones. That ratio is the finding. A caller sizing an SQS
+// 120 ordinary ones. That ratio is the finding. A caller sizing a queue
 // visibility timeout against the ordinary number still loses the worker to a
 // hostile document and still gets it redelivered, which is precisely the
 // failure this bead exists to prevent.
@@ -526,7 +526,7 @@ func TestCancellationLatencyOnAHostilePage(t *testing.T) {
 		full, hostilePages, oc.checks, worst)
 	t.Logf("CONTRACT: cancelling RecordExtraction still stops at a page boundary on a hostile document, "+
 		"but ONE PAGE here costs %v -- against ~12ms for the worst page of an ordinary 120-page scan. "+
-		"Size deadlines and SQS visibility timeouts against this number, not the ordinary one.", worst)
+		"Size deadlines and queue visibility timeouts against this number, not the ordinary one.", worst)
 
 	if oc.checks < hostilePages {
 		t.Fatalf("only %d context checks over %d pages; the per-page boundary is not being reached", oc.checks, hostilePages)

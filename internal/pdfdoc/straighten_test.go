@@ -1,6 +1,6 @@
 package pdfdoc
 
-// Step 4 of the straighten design (docs/superpowers/specs/2026-08-14-straighten-design.md
+// Step 4 of the straighten design (design
 // sections 2-4): the contract and the rotation.
 
 import (

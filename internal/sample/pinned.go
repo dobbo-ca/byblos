@@ -5,7 +5,7 @@ package sample
 //
 // THESE ARE THE SINGLE SOURCE OF THE THREE NUMBERS. Every figure quoted in the
 // tree about the size of the pinned sample must equal one of them, and
-// TestSampleClaimsMatchThePinnedPopulation (root package, designspec_pin_test.go)
+// TestSampleClaimsMatchThePinnedPopulation (root package, population_test.go)
 // fails until they do. The corpus counts in internal/corpus went stale in five
 // places through three successive documentation reconciliations because nothing
 // connected the prose to the code (byb-a20); these numbers are quoted in as many

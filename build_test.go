@@ -1,9 +1,9 @@
 package byblos
 
 // Tests for BuildPDF (byb-c3o): constructing a PDF from images, the missing
-// half of design spec G1 (img2pdf). See docs/superpowers/specs/2026-07-27-byblos-design.md
-// for the accepted API shape, placement math and the reasoning behind each
-// test below.
+// half of design spec G1 (img2pdf).
+// The tests record the accepted API shape, placement math and the reasoning behind
+// each of them.
 //
 // RED STAGE: BuildPDF, BuildPage and the EncodedImage/ColorSpace/DecodeParms
 // aliases do not exist yet. This file is expected to fail to compile until

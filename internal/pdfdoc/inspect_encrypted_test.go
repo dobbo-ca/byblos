@@ -1,6 +1,6 @@
 package pdfdoc_test
 
-// Owner decision Enc (kleio in-process pipeline design, 10.1): an owner-password-only
+// Encryption decision: an owner-password-only
 // document opens and Inspect says it was encrypted; one that needs a user
 // password is refused with ErrPassword before any page is read.
 

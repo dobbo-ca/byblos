@@ -1,6 +1,6 @@
 package byblos
 
-// Red-first limit tests (kleio in-process pipeline design, 9A.4 items 1-6).
+// Red-first limit tests (design section 9A.4 items 1-6).
 // Every hostile fixture is generated here at test time and never committed.
 
 import (
@@ -309,7 +309,7 @@ func TestOwnReservationDoesNotDeadlock(t *testing.T) {
 }
 
 // The decode slot shrinks to what the budget leaves after the object table, so
-// an ordinary document is not refused for room it will not use: kleio's 300 MiB
+// an ordinary document is not refused for room it will not use: a 300 MiB file
 // takes 40 000 objects, and a small file fits a budget under the default
 // slot (GOMEMLIMIT=400MiB halves to 200 MiB).
 func TestDecodeSlotFitsTheBudget(t *testing.T) {

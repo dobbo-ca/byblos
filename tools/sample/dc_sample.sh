@@ -37,7 +37,7 @@ fi
 MAX_CALLS="${DC_MAX_API_CALLS:-80}"
 PAGES="${DC_PAGES:-60}"   # 100 documents each; the enumeration frame
 
-UA="byblos-corpus/1.0 (chris@dobbo.ca)"
+UA="byblos-corpus/1.0 (+https://github.com/dobbo-ca/byblos)"
 IDS_DIR="$(dirname "$OUT")/../ids"
 mkdir -p "$OUT" "$IDS_DIR"
 IDS="$IDS_DIR/.ids-documentcloud.txt"

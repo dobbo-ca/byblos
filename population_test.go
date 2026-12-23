@@ -184,10 +184,7 @@ var sampleClaims = []struct {
 // is worse to get wrong. The corpus count describes test fixtures; the sample
 // count is the denominator under every rate byblos has published.
 func TestSampleClaimsMatchThePinnedPopulation(t *testing.T) {
-	// docs/superpowers/plans holds dated implementation records that quote the
-	// population as it stood on the day they were written. Those are history and
-	// must not be rewritten -- the same exclusion corpusCountClaims makes.
-	skipDir := map[string]bool{".git": true, "plans": true}
+	skipDir := map[string]bool{".git": true}
 
 	claims := 0
 	files := map[string]bool{}

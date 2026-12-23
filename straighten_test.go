@@ -1,6 +1,6 @@
 package byblos
 
-// Step 4 of the straighten design (docs/superpowers/specs/2026-08-14-straighten-design.md
+// Step 4 of the straighten design (design
 // section 2, "Absolute is ENFORCED, not assumed"): the root package is where
 // the enforcement lives, because it is the one place that has both the
 // caller's absolute request and the source's prior provenance record.
@@ -27,7 +27,7 @@ func placementDegOf(t *testing.T, out []byte) float64 {
 	return pages[0].Images[0].PlacementDeg
 }
 
-// TestStraightenIsAbsolute pins byb-yul.4's redelivery argument: kleio may
+// TestStraightenIsAbsolute pins byb-yul.4's redelivery argument: a caller may
 // call BuildFromPages twice against the SAME pristine source with the same
 // absolute Deg -- a retry, not a compounding correction -- and both calls
 // must land on the identical placement rather than the second one doubling

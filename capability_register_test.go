@@ -21,7 +21,7 @@ import (
 )
 
 // futureMDPath is where the deferred capabilities are written up in prose.
-// It is a constant for the same reason designSpecPath is: two tests read it.
+// It is a constant because two tests read it.
 const futureMDPath = "FUTURE.md"
 
 // capabilityCounts are the sizes of the three lists this file cross-checks,
@@ -148,8 +148,8 @@ func TestFutureMDDeclaresExactlyTheCapabilitiesThisBuildLacks(t *testing.T) {
 
 // futureCapabilities reads the capability strings FUTURE.md declares.
 //
-// It follows specSection's shape (designspec_pin_test.go): read the file, split
-// on lines, match a prefix, no regexp. Two details in the document decide the
+// It reads the file, splits
+// on lines and matches a prefix, no regexp. Two details in the document decide the
 // parse and both are load-bearing:
 //
 //   - ONE ENTRY DECLARES THREE NAMES and says "Capability strings:", plural.

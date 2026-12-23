@@ -131,7 +131,7 @@ func TestDownsampleAgreesWithGhostscriptBicubic(t *testing.T) {
 
 // gsDownsampleMonoPDF is gsDownsamplePDF's mono half: it pins the /MonoImage*
 // knobs, which govern images the PDF declares /BitsPerComponent 1, and leaves
-// the /ColorImage* ones alone. Kleio's compress.go passes exactly this
+// the /ColorImage* ones alone. A caller's compression ladder passes exactly this
 // -dMonoImageDownsampleType=/Subsample.
 //
 // /FlateEncode is pinned only so the output stays a filter pdfimages decodes

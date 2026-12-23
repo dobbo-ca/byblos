@@ -1,7 +1,7 @@
 # Memory limits: what byblos bounds, and what it will
 
 This page states the resource-limit contract every dobbo-ca library meets
-(section 9A.1 of the kleio in-process pipeline design) as it applies to
+(section 9A.1) as it applies to
 byblos, then lists exactly what the code enforces today and what is planned,
 with the phase that lands it. Read the "Today" section before relying on any
 number in the contract sections: the contract describes the target, and the
@@ -138,7 +138,7 @@ returns an error wrapping `ErrPassword`.
 | Image streams | `RawImage` checks width x height against 500 000 000 px (`image-pixels`) from the dictionary, refuses a header with a width or height of 0 or less (pdfcpu reads a limit of 0 as its 512 MiB default and a negative one as none), then sets pdfcpu's per-stream decode limit (`Configuration.Limits.MaxDecodeBytes`) to the image's declared decoded size, four components at the declared depth plus one predictor byte per row (`image-bytes`; at least 1 MiB when the last filter is DCT, JPX or JBIG2, whose Flate layer yields compressed bytes). pdfcpu's default for the same decode is 512 MiB. byblos has no decoder of its own for these streams. The decoded bytes are the caller's to reserve. |
 | Font program | 16 MiB (`font-program-bytes`); a font over the cap is skipped, as before. |
 | pdfcpu | Object streams are decoded under 64 MiB (`MaxDecodeBytes`); `MaxObjectCount` is the `/Size` cap. `defaultConfig()` carries these and the two cumulative limits at their defaults, so Optimize, Properties and the writer's validator are bounded too. pdfcpu's typed refusals (`ErrLimitExceeded` for the cumulative limits, `filter.ErrDecodeLimitExceeded` for a per-stream decode) come back as `*LimitError` (`objects`, `stream-bytes`); its untyped object-range error on a trailer that understates `/Size` comes back as `*LimitError{objects}`. The cumulative limits exist only in the dobbo-ca fork of pdfcpu (below). |
-| Decode slot | The table, the file's size, the image records and one decode are reserved together, once, for the document's life: the decode is 4 x the stream cap, which is the measured peak of pdfcpu's doubling output buffer. The slot is held whether or not the file has a large stream, because a deflate stream's size cannot be known before it is inflated. After the table and the file, an eighth of what is left is the image records and a quarter of the rest the slot. Where the budget cannot hold 4 x 64 MiB, the stream cap is lowered to that quarter (at least 1 MiB) and the document still opens (`MaxTotalDecodeBytes` is lowered with it, and a value above the stream cap is reserved for in full). Under a budget the page total (`page-stream-bytes`) is lowered to that slot as well, since a page's decoded streams are held while the next one decodes and the slot is all the reservation covers: one 8 MB stream named 16 times in `/Contents` was 128 MB of content under a 32 MiB budget. Without a budget nothing is reserved and the 128 MiB default stands; a stream past the lowered cap is refused as `stream-bytes`. Under kleio's 300 MiB, 40 000 objects leave a cap of about 59 MiB; a table plus file that alone exceed the budget is `memory-budget`, permanent: a 20 MB file with a 20 MB unreferenced stream is refused under a 16 MiB budget before pdfcpu reads it. |
+| Decode slot | The table, the file's size, the image records and one decode are reserved together, once, for the document's life: the decode is 4 x the stream cap, which is the measured peak of pdfcpu's doubling output buffer. The slot is held whether or not the file has a large stream, because a deflate stream's size cannot be known before it is inflated. After the table and the file, an eighth of what is left is the image records and a quarter of the rest the slot. Where the budget cannot hold 4 x 64 MiB, the stream cap is lowered to that quarter (at least 1 MiB) and the document still opens (`MaxTotalDecodeBytes` is lowered with it, and a value above the stream cap is reserved for in full). Under a budget the page total (`page-stream-bytes`) is lowered to that slot as well, since a page's decoded streams are held while the next one decodes and the slot is all the reservation covers: one 8 MB stream named 16 times in `/Contents` was 128 MB of content under a 32 MiB budget. Without a budget nothing is reserved and the 128 MiB default stands; a stream past the lowered cap is refused as `stream-bytes`. Under a 300 MiB budget, 40 000 objects leave a cap of about 59 MiB; a table plus file that alone exceed the budget is `memory-budget`, permanent: a 20 MB file with a 20 MB unreferenced stream is refused under a 16 MiB budget before pdfcpu reads it. |
 | Retained bytes | One account per page walk (`Limits.MaxRetainedBytes`, `retained-bytes`, permanent). Everything the walk keeps is charged to it before it is kept: each `Paint` (192 bytes), `TextShow` (152) plus the length of its font name (`Tf` copies the name on every call), image and inline-image `Placement` (136), plus a 32-byte clip box when the record has a clip; plus, for a `Paint`, the length of each colour's space name and 8 bytes per colour component of both its fill and stroke (`cs`, `sc` and the colour operators build these fresh on every walk of a form); each unresolved `Do` name (16 plus its length), each image placement's name length; and a text string's length unless it aliases the stream. A string with no escape is a slice of the buffer being walked, so every draw of one form shares the form's one decoded buffer and costs only its record; an escaped or hex string is a fresh copy and is charged. Sizes are `unsafe.Sizeof`, not measurements; slice growth slack is in the margin of the share below, not in the charge. Default 128 MiB, which holds the record caps at their maximum (65 536 text shows and 262 144 paints, about 66 MiB). Under a budget it is reserved with the document: a fifth of what the table and file leave, so the decode slot is a fifth smaller than before, and a page needing more is refused (300 MiB holds the maximum). It is the walk's cost per page only; so are the resource scopes a form `Do` appends, which `Page` resets (a `Page.Scope` is valid until the next `Page` call), so they never grow with the page count; the document-level lists `InspectDocument` keeps (the image records of all pages) stay under the `images` cap and the image-record reservation below. Before it, a 4.6 KB file drawing a form of one 1 MiB string 4096 times held 1 GB live at 32 MiB, and 300 000 paints plus 70 000 text shows kept about 110 MiB whatever the budget. |
 | Image records | `InspectDocument` records every image of every page until it returns, 144 bytes each (`TestImageRecordBytes`). Under a budget the records are reserved: an eighth of what the table and file leave, and the images and inline images of all pages together are held to half of that count each, so pages sharing one content stream cannot reach the unlowered 524 288 (75 MB) under a 32 MiB budget; about 14 500 each there. Past it, `*LimitError{images}`. Each record also keeps its `/Decode` numbers: a direct array is part of the image's own dictionary, which the parse cap already counts, and an indirect array is converted once per object (`numberArray`) and shared by every image naming it, so K images over one M-entry array hold one 8*M copy, not K. Before that, 1 000 images over one 100 000-entry array held 770 MiB at a 300 MiB budget. |
 
@@ -156,7 +156,7 @@ The three cumulative limits are `MaxObjectStreamTotalCount`, `MaxTotalDecodeByte
 `github.com/dobbo-ca/pdf-go` (a dobbo-ca-owned hard fork of pdfcpu). byblos and its
 consumers import it directly; no `replace` is needed.
 
-### Moved into `Limits` (owner decision D2)
+### Moved into `Limits` (decision D2)
 
 Each cap below is a `Limits` field; zero takes the default, which is the old
 constant, so nothing changes for a caller that passes `Limits{}`. A breach is a
@@ -190,7 +190,7 @@ into an error. They are configurable and nothing else.
 
 `EmbedPNG`, `BuildPDFContext`, `RenderPageContext`, `Downsample` and
 `DownsampleDeclaredBPC` stay as thin wrappers over the `...Limits` forms with
-`Limits{}`; kleio and the tests call them.
+`Limits{}`; consumers and the tests call them.
 
 ### Enforced, still constants
 
@@ -248,7 +248,7 @@ docs/decisions.md, "JBIG2 through jbig2-go: two accepted deviations".
 `QuantizeIndexed` and `EmbedPNG` take no `ctx`; the
 design reviewed these as image-scale calls bounded by one in-memory image the
 caller chose to pass (`context.go:27-35`), and that decision is revisited
-against owner decision D2 (ctx on every band-level and larger entry point)
+against decision D2 (ctx on every band-level and larger entry point)
 when the budget lands.
 
 ### PNG transcode and the streaming page writer (2.2)

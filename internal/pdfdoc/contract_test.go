@@ -1,6 +1,6 @@
 package pdfdoc
 
-// Step 5 of the straighten design (docs/superpowers/specs/2026-08-14-straighten-design.md
+// Step 5 of the straighten design (design
 // section 9): the shared fixture. testdata/straighten/contract.json is the
 // contract itself -- neither side of the repository boundary owns it -- so
 // these tests READ the file rather than restating its numbers as Go

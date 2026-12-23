@@ -1,10 +1,10 @@
 package byblos
 
-// Stage 2.2 (kleio in-process pipeline spec, row 9): the image kinds BuildPDF
+// The image kinds BuildPDF
 // and the Embed functions refused until now, held to what img2pdf made of the
 // same files. testdata/img2pdf/oracle.json is img2pdf 0.6.3's output for the
-// fixtures beside it (generated once by testdata/img2pdf/gen.py in the kleio
-// toolchain image); nothing here needs img2pdf at test time.
+// fixtures beside it (generated once by testdata/img2pdf/gen.py); nothing here
+// needs img2pdf at test time.
 
 import (
 	"bytes"

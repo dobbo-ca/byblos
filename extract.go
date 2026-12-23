@@ -59,7 +59,7 @@ var ErrUnsupportedImageCodec = errors.New("byblos: page raster uses an image cod
 //	var ref *byblos.RasterRefusal
 //	if errors.As(err, &ref) { ... ref.Reason ... }
 //
-// Kleio's preview handler forwarded err.Error() verbatim into a 422 body
+// A consumer's preview handler forwarded err.Error() verbatim into a 422 body
 // because the fine reason existed only as a text suffix, which made every
 // wording change here a silent break of the tile a user sees.
 //
@@ -137,7 +137,7 @@ const coverTolerancePt = 1.0
 // that hardcodes it drifts (gap G3). A StraightenSpec.Deg wider than this
 // leaves a placement byblos then diverts as rotated, so an editor offering a
 // straighten slider has to clamp to the same number this file diverts on.
-// Kleio hardcoded 2.0 in its slider while this was unexported; read it from
+// A consumer hardcoded 2.0 in its slider while this was unexported; read it from
 // here instead.
 const MaxSkewDeg = 2.0
 

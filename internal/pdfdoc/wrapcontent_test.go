@@ -1,6 +1,6 @@
 package pdfdoc
 
-// Step 1 of the straighten design (docs/superpowers/specs/2026-08-14-straighten-design.md
+// Step 1 of the straighten design (design
 // section 5): WrapContent and its q/Q guard.
 //
 // These tests build the four /Contents shapes directly on an opened *doc,

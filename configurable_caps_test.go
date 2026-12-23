@@ -1,6 +1,6 @@
 package byblos
 
-// Red-first tests for owner decision D2 (kleio-1eb.74.23.1): every cap that was
+// Red-first tests for decision D2 (decided in review): every cap that was
 // a package constant is a Limits field, zero meaning today's default, and a
 // breach is a permanent *LimitError with a stable name.
 
