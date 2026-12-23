@@ -18,7 +18,7 @@ package render
 // directly, per the harness_sample_test.go convention:
 //
 //	go test -c -o render.harness ./internal/render
-//	BYBLOS_SAMPLE=~/work/dobbo-ca/.byblos-sample ./render.harness \
+//	BYBLOS_SAMPLE=~/.byblos-sample ./render.harness \
 //	  -test.run TestSubstituteSampleAgainstPdftoppm -test.v -test.timeout 60m
 import (
 	"bytes"

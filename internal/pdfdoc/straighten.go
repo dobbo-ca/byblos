@@ -85,7 +85,7 @@ func applyStraighten(ctx *model.Context, pages []PageSource) error {
 }
 
 // pageCentre returns the centre of page n's CropBox, or its MediaBox when it
-// declares no CropBox -- the same fallback Page() applies, and the box the
+// declares no CropBox -- the same fallback Page() applies, and the box
 // byblos itself treats as the page
 // (inspect.go:247, extract.go:369, extract.go:523, extract.go:560).
 //

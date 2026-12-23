@@ -72,7 +72,7 @@ var corpusCountClaims = []struct {
 // TestCorpusCountClaimsMatchTheCorpus is byb-a20's second check, and the one
 // that closes all three recorded drifts at once.
 //
-// The corpus count was quoted in a design document's acceptance row and
+// The corpus count was quoted in a document and
 // in doc comments across four Go files. It read 27 in every one of them through
 // three successive documentation reconciliations, while internal/corpus grew
 // past 30. The third reconciliation left the document hedging that its own figure
