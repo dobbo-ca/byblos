@@ -242,7 +242,15 @@ func isLimit(err error) bool {
 	return errors.Is(err, limits.ErrLimit) || errors.Is(err, limits.ErrMemoryLimit)
 }
 
-func (d *doc) EndWalk() { d.pageBytes, d.pageForms = 0, nil }
+// fail records that object id does not decode, for the rest of the page.
+func (d *doc) fail(id int) {
+	if d.failed == nil {
+		d.failed = map[int]bool{}
+	}
+	d.failed[id] = true
+}
+
+func (d *doc) EndWalk() { d.pageBytes, d.pageForms, d.failed = 0, nil, nil }
 
 func (d *doc) EndPage() {
 	d.EndWalk()

@@ -387,6 +387,7 @@ type doc struct {
 	lim       limits.Limits
 	pageBytes int64          // decoded non-image stream bytes of the current page
 	pageForms map[int][]byte // decoded forms already counted in pageBytes, shared by every Do of one form
+	failed    map[int]bool   // objects of the current page whose decode failed, already counted in pageBytes
 	limitErr  error          // first limit breach a bool-returning lookup had to swallow
 
 	lazy bool // image bytes are loaded per page by XObject, not at open
@@ -767,7 +768,7 @@ func (d *doc) Page(n int) (p *Page, err error) {
 // multi-element page in the corpus.
 func (d *doc) pageContents(pd types.Dict) (content []byte, recovered bool, err error) {
 	// A new page: the running total of decoded non-image streams starts over.
-	d.pageBytes, d.pageForms = 0, nil
+	d.EndWalk()
 	if _, ok := pd.Find("Contents"); !ok {
 		return nil, false, nil
 	}
@@ -810,6 +811,12 @@ func (d *doc) pageContents(pd types.Dict) (content []byte, recovered bool, err e
 		if !ok {
 			continue
 		}
+		id := d.identify(obj)
+		if d.failed[id] {
+			dropped++
+			recovered = true
+			continue
+		}
 		if err := d.decode(&s, true); err != nil {
 			// A cap or budget refusal is the document's, not damage in one element.
 			if isLimit(err) {
@@ -847,6 +854,7 @@ func (d *doc) pageContents(pd types.Dict) (content []byte, recovered bool, err e
 			if ok {
 				buf.Write(repaired)
 			} else {
+				d.fail(id)
 				dropped++
 			}
 			recovered = true
@@ -936,14 +944,26 @@ func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool, error) {
 		// second time and hit the same cap. Measured on a 600 MiB zlib bomb with a
 		// corrupt trailer: attempting the repair took TotalAlloc to 6,145 MiB
 		// against roughly a third of that for a single capped decode.
-		if errors.Is(err, filter.ErrDecodeLimitExceeded) {
-			return nil, false, d.overLimit(max)
-		}
+		//
 		// Only a flate layer can be repaired; any other filter failing is a drop.
-		if f.Name != filter.Flate {
-			// pdfcpu returns nothing from a failed decode, so charge the most this
-			// input can expand to.
-			return nil, false, d.charge(min(max, int64(len(data))*maxExpansion(f.Name)))
+		tooBig := errors.Is(err, filter.ErrDecodeLimitExceeded)
+		if tooBig || f.Name != filter.Flate {
+			// pdfcpu reports no count for a failed decode, but decoding a prefix
+			// succeeds up to where the layer fails. The longest one found by doubling
+			// is charged: at most what the layer produced, and at least half of it.
+			var refusal error
+			if tooBig {
+				refusal = d.overLimit(max)
+			}
+			var produced int64
+			for n := int64(1); n <= max; n *= 2 {
+				if _, err := step.DecodeLengthWithLimit(n, max); err != nil {
+					break
+				}
+				produced = n
+			}
+			d.pageBytes += produced
+			return nil, false, refusal
 		}
 		// repairTrailer's count stands for this layer: the retry inflates the same data.
 		repaired, inflated, ok := repairTrailer(data, max)
@@ -961,17 +981,6 @@ func (d *doc) decodeRecovering(s types.StreamDict) ([]byte, bool, error) {
 		data = step.Content
 	}
 	return data, true, nil
-}
-
-// maxExpansion bounds the output bytes per input byte of a non-flate filter.
-func maxExpansion(name string) int64 {
-	switch name {
-	case filter.LZW, filter.CCITTFax:
-		return 4096
-	case filter.RunLength:
-		return 64
-	}
-	return 4
 }
 
 // repairTrailer returns zstream with its Adler-32 trailer replaced by the one its
@@ -1124,10 +1133,19 @@ func (d *doc) XObject(sc int, name string) (content.XObject, bool) {
 		// A form invoked many times on a page is decoded once and counts once;
 		// every Do shares that buffer, so a form that draws itself holds one
 		// decode, not one per nesting level.
+		if d.failed[id] {
+			return content.XObject{}, false
+		}
 		if c, ok := d.pageForms[id]; ok && id >= 0 {
 			sd.Content = c
 		} else {
 			if err := d.decode(sd, true); err != nil {
+				// A form is not repaired; this only counts what its layers inflate.
+				_, _, rerr := d.decodeRecovering(*sd)
+				d.fail(id)
+				if !isLimit(err) {
+					err = rerr
+				}
 				if isLimit(err) && d.limitErr == nil {
 					d.limitErr = err
 				}
