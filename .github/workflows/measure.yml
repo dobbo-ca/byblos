@@ -4,6 +4,19 @@
 name: measure
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: PR head to test (set by pr.yml)
+        type: string
+        required: true
+      fork:
+        description: '"true" for a fork PR'
+        type: string
+        required: true
+    secrets:
+      CI_READ_APP_KEY:
+        required: false
   pull_request:
     paths: ['opendoc*.go', '.github/workflows/measure.yml']
 
@@ -19,6 +32,9 @@ jobs:
       GOPRIVATE: github.com/dobbo-ca/deflate-go,github.com/dobbo-ca/jpeg-go,github.com/dobbo-ca/webp-go
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version-file: go.mod
@@ -30,7 +46,7 @@ jobs:
       # secrets (the action would fail on an empty key). go.mod needs jpeg-go (the DCT decode), so
       # a skipped mint fails the job on a fork PR, which cannot build here.
       - id: app
-        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           app-id: ${{ vars.CI_READ_APP_ID }}

@@ -1,0 +1,51 @@
+# PR CI starts from a "/ci" comment and reports the "ci" status on the PR head.
+# Docs-only changes build nothing. The comment runs this file from the default branch.
+name: pr
+on:
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  gate:
+    uses: dobbo-ca/.github/.github/workflows/ci-gate.yml@a05e89a2ba6dda24138ce3af9692f7dc206a7e3c
+    permissions: { contents: read, pull-requests: read, statuses: write }
+    with:
+      filters: '{"measure": "^(opendoc[^/]*\\.go|\\.github/workflows/measure\\.yml)$", "future": "^FUTURE\\.md$"}'
+
+  test:
+    needs: gate
+    # FUTURE.md is a test input: capability_register_test.go parses it.
+    if: needs.gate.outputs.sha != '' && (needs.gate.outputs.code == 'true' || fromJSON(needs.gate.outputs.hit).future == 'true')
+    concurrency:
+      group: ci-test-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    permissions: { contents: read }
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.gate.outputs.sha }}
+      fork: ${{ needs.gate.outputs.fork }}
+    secrets:
+      CI_READ_APP_KEY: ${{ needs.gate.outputs.fork == 'false' && secrets.CI_READ_APP_KEY || '' }}
+
+  measure:
+    needs: gate
+    if: needs.gate.outputs.code == 'true' && fromJSON(needs.gate.outputs.hit).measure == 'true'
+    concurrency:
+      group: ci-measure-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    permissions: { contents: read }
+    uses: ./.github/workflows/measure.yml
+    with:
+      ref: ${{ needs.gate.outputs.sha }}
+      fork: ${{ needs.gate.outputs.fork }}
+    secrets:
+      CI_READ_APP_KEY: ${{ needs.gate.outputs.fork == 'false' && secrets.CI_READ_APP_KEY || '' }}
+
+  report:
+    needs: [gate, test, measure]
+    if: ${{ !cancelled() && needs.gate.outputs.sha != '' }}
+    permissions: { statuses: write }
+    uses: dobbo-ca/.github/.github/workflows/ci-report.yml@a05e89a2ba6dda24138ce3af9692f7dc206a7e3c
+    with:
+      sha: ${{ needs.gate.outputs.sha }}
+      results: ${{ toJSON(needs) }}
