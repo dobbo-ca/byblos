@@ -17,8 +17,6 @@ on:
     secrets:
       CI_READ_APP_KEY:
         required: false
-  pull_request:
-    paths: ['opendoc*.go', '.github/workflows/measure.yml']
 
 permissions:
   contents: read
@@ -46,7 +44,7 @@ jobs:
       # secrets (the action would fail on an empty key). go.mod needs jpeg-go (the DCT decode), so
       # a skipped mint fails the job on a fork PR, which cannot build here.
       - id: app
-        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' }}
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           app-id: ${{ vars.CI_READ_APP_ID }}

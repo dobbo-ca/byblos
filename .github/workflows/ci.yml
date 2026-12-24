@@ -1,6 +1,5 @@
 name: ci
 on:
-  pull_request:
   workflow_call:
     inputs:
       ref:
@@ -55,7 +54,7 @@ jobs:
       # secrets (the action would fail on an empty key). go.mod needs jpeg-go (the DCT decode), so
       # a skipped mint fails the job on a fork PR, which cannot build here.
       - id: app
-        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' }}
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           app-id: ${{ vars.CI_READ_APP_ID }}
@@ -166,7 +165,7 @@ jobs:
       # secrets (the action would fail on an empty key). go.mod needs jpeg-go (the DCT decode), so
       # a skipped mint fails the job on a fork PR, which cannot build here.
       - id: app
-        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' }}
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           app-id: ${{ vars.CI_READ_APP_ID }}
@@ -208,8 +207,8 @@ jobs:
           qpdf --version
       - run: go test ./... -v
 
-  # Native linux/arm64 on every PR (free hosted runner on public repos),
-  # a required status. No purego run: the repo has no purego build tag. No kernel
+  # Native linux/arm64 on every /ci run (free hosted runner on public repos),
+  # part of the required "ci" status. No purego run: the repo has no purego build tag. No kernel
   # bench: it has no Kernel benchmarks yet.
   arm64:
     runs-on: ubuntu-24.04-arm
@@ -232,7 +231,7 @@ jobs:
       # secrets (the action would fail on an empty key). go.mod needs jpeg-go (the DCT decode), so
       # a skipped mint fails the job on a fork PR, which cannot build here.
       - id: app
-        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ vars.CI_READ_APP_ID != '' && github.actor != 'dependabot[bot]' && inputs.fork != 'true' }}
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           app-id: ${{ vars.CI_READ_APP_ID }}
